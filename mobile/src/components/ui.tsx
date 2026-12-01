@@ -2,10 +2,11 @@ import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { HeaderHeightContext } from 'expo-router/react-navigation';
 import { SymbolView } from 'expo-symbols';
 import materialWeight from 'expo-symbols/androidWeights/medium';
-import { Children, Fragment, type PropsWithChildren, type ReactNode, use } from 'react';
+import { Children, Fragment, type PropsWithChildren, type ReactNode, type RefObject, use, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   type ColorValue,
+  Keyboard,
   Platform,
   Pressable,
   RefreshControl,
@@ -13,6 +14,7 @@ import {
   StyleSheet,
   TextInput,
   View,
+  type ScrollViewInstance,
   type StyleProp,
   type TextInputProps,
   type ViewStyle,
@@ -62,6 +64,39 @@ type ScreenProps = PropsWithChildren<{
   onEndReached?: () => void;
 }>;
 
+/** Room kept between the focused field and the keyboard, so the button under the field stays visible too. */
+const KEYBOARD_CLEARANCE = 130;
+
+/**
+ * Android draws edge to edge, so the window doesn't shrink for the keyboard and it covers fields low on the page.
+ * Returns the keyboard's height (extra padding, so there's room to scroll) and scrolls the focused field above it.
+ * iOS does this natively (automaticallyAdjustKeyboardInsets).
+ */
+function useAndroidKeyboard(scrollView: RefObject<ScrollViewInstance | null>, scrollY: RefObject<number>) {
+  const [keyboard, setKeyboard] = useState({ height: 0, top: 0 });
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const show = Keyboard.addListener('keyboardDidShow', (e) => setKeyboard({ height: e.endCoordinates.height, top: e.endCoordinates.screenY }));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboard({ height: 0, top: 0 }));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  useEffect(() => {
+    if (!keyboard.height) return;
+    // After the extra padding has been laid out; before that there may be nothing to scroll into.
+    const timer = setTimeout(() => {
+      TextInput.State.currentlyFocusedInput()?.measureInWindow((_x, y, _w, h) => {
+        const hidden = y + h + KEYBOARD_CLEARANCE - keyboard.top;
+        if (hidden > 0) scrollView.current?.scrollTo({ y: scrollY.current + hidden, animated: true });
+      });
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [keyboard, scrollView, scrollY]);
+  return keyboard.height;
+}
+
 /** Scrollable page with safe-area padding that clears the header and tab bar. */
 export function Screen({ children, scroll = true, tabBar = false, refreshing = false, onRefresh, onEndReached }: ScreenProps) {
   const insets = useSafeAreaInsets();
@@ -71,10 +106,14 @@ export function Screen({ children, scroll = true, tabBar = false, refreshing = f
   // (and not even that under a header).
   const headerHeight = use(HeaderHeightContext) ?? 0;
   const top = Platform.OS === 'ios' ? Math.max(insets.top, headerHeight) : headerHeight > 0 ? 0 : insets.top;
-  const padding = { paddingTop: top + Spacing.three, paddingBottom: insets.bottom + (tabBar ? BottomTabInset : 0) + Spacing.five };
+  const scrollView = useRef<ScrollViewInstance>(null);
+  const scrollY = useRef(0);
+  const keyboardHeight = useAndroidKeyboard(scrollView, scrollY);
+  const padding = { paddingTop: top + Spacing.three, paddingBottom: insets.bottom + (tabBar ? BottomTabInset : 0) + Spacing.five + keyboardHeight };
   const content = <View style={[styles.content, !scroll && padding]}>{children}</View>;
   return scroll ? (
     <ScrollView
+      ref={scrollView}
       style={{ flex: 1, backgroundColor: theme.background }}
       contentContainerStyle={[styles.scroll, padding]}
       keyboardShouldPersistTaps="handled"
@@ -84,14 +123,11 @@ export function Screen({ children, scroll = true, tabBar = false, refreshing = f
       automaticallyAdjustKeyboardInsets // keeps the focused field above the keyboard (iOS)
       keyboardDismissMode="interactive"
       refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} progressViewOffset={top} tintColor={theme.textSecondary} colors={[theme.accent]} /> : undefined}
-      scrollEventThrottle={onEndReached ? 200 : undefined}
-      onScroll={
-        onEndReached
-          ? ({ nativeEvent: { layoutMeasurement, contentOffset, contentSize } }) => {
-              if (layoutMeasurement.height + contentOffset.y >= contentSize.height - 600) onEndReached();
-            }
-          : undefined
-      }>
+      scrollEventThrottle={100}
+      onScroll={({ nativeEvent: { layoutMeasurement, contentOffset, contentSize } }) => {
+        scrollY.current = contentOffset.y;
+        if (onEndReached && layoutMeasurement.height + contentOffset.y >= contentSize.height - 600) onEndReached();
+      }}>
       {content}
     </ScrollView>
   ) : (

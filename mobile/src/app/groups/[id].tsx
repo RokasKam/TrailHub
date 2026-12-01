@@ -1,7 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import * as Location from 'expo-location';
-import { Alert, Share, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Share, StyleSheet, View } from 'react-native';
 
 import { useGroupLiveLocation } from '@/api/live-location';
 import { useGroup, useGroupTrips, useLeaveGroup, useLiveLocations, useRsvp, useScheduleGroupHike } from '@/api/planning';
@@ -33,7 +33,7 @@ export default function GroupScreen() {
   const [busy, setBusy] = useState(false);
   // Whether sharing keeps going with the screen off ("Always" / "Allow all the time"); re-checked when this screen mounts.
   const [backgroundPermission, , readBackgroundPermission] = Location.useBackgroundPermissions();
-  const background = backgroundPermission?.granted ?? false;
+  const background = Platform.OS === 'android' || (backgroundPermission?.granted ?? false); // Android: foreground service
 
   // Someone who joined after the group was loaded can start sharing before the member list refreshes; reload it so
   // their marker shows their name instead of "Member".

@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { api, ApiError } from '@/lib/api';
+import { requestBackgroundTracking } from '@/location/tracking';
 
 export const GROUP_SHARING_TASK = 'trailhub-group-location-sharing';
 
@@ -66,7 +67,7 @@ TaskManager.defineTask<{ locations: Location.LocationObject[] }>(GROUP_SHARING_T
 export async function startGroupSharing(groupId: string): Promise<{ ok: boolean; background: boolean }> {
   const foreground = await Location.requestForegroundPermissionsAsync();
   if (foreground.status !== 'granted') return { ok: false, background: false };
-  const background = await Location.requestBackgroundPermissionsAsync().catch(() => ({ status: 'denied' }));
+  const background = await requestBackgroundTracking();
 
   useGroupSharingStore.getState().add(groupId);
 
@@ -89,7 +90,7 @@ export async function startGroupSharing(groupId: string): Promise<{ ok: boolean;
       },
     });
   }
-  return { ok: true, background: background.status === 'granted' };
+  return { ok: true, background };
 }
 
 export async function stopGroupSharing(groupId: string) {

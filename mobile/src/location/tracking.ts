@@ -1,5 +1,6 @@
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
+import { Platform } from 'react-native';
 
 import type { TrackPoint } from '@/lib/types';
 import { useRecordingStore } from '@/stores/recording-store';
@@ -27,13 +28,18 @@ TaskManager.defineTask<{ locations: Location.LocationObject[] }>(LOCATION_TASK, 
   useRecordingStore.getState().addPoints(points);
 });
 
-export async function requestTrackingPermissions() {
-  const foreground = await Location.requestForegroundPermissionsAsync();
-  if (foreground.status !== 'granted') return { granted: false, background: false };
-  // Background permission is what lets recording continue with the screen off. If the user
-  // declines, recording still works while the app is open.
-  const background = await Location.requestBackgroundPermissionsAsync().catch(() => ({ status: 'denied' }));
-  return { granted: true, background: background.status === 'granted' };
+export async function requestTrackingPermission(): Promise<boolean> {
+  return (await Location.requestForegroundPermissionsAsync()).granted;
+}
+
+/**
+ * Whether location keeps coming with the screen off, asking if needed. Android's foreground service (the ongoing
+ * notification) covers that with "while using the app"; asking for more there opens a Settings page for nothing.
+ */
+export async function requestBackgroundTracking(): Promise<boolean> {
+  if (Platform.OS === 'android') return true;
+  const background = await Location.requestBackgroundPermissionsAsync().catch(() => null);
+  return background?.granted ?? false;
 }
 
 export async function startTracking() {

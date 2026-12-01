@@ -12,7 +12,7 @@ import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDistance, formatDuration, formatElevation, formatPace } from '@/lib/format';
 import { trackMetrics } from '@/lib/geo';
-import { requestTrackingPermissions, startTracking, stopTracking } from '@/location/tracking';
+import { requestBackgroundTracking, requestTrackingPermission, startTracking, stopTracking } from '@/location/tracking';
 import { useRecordingStore } from '@/stores/recording-store';
 import { useSyncStore, waitForUpload } from '@/stores/sync-store';
 
@@ -29,6 +29,10 @@ function useNow(active: boolean) {
 /** The recording itself is kept even if GPS can't start; points arrive once location works again. */
 async function startTrackingOrWarn() {
   try {
+    if (!(await requestTrackingPermission())) {
+      Alert.alert('Location needed', 'TrailHub needs your location to record a hike. Allow it in Settings; recording continues once it is on.');
+      return;
+    }
     await startTracking();
   } catch (e) {
     Alert.alert('GPS unavailable', `Location updates couldn't start: ${(e as Error).message}`);
@@ -45,35 +49,36 @@ export default function RecordScreen() {
   const [name, setName] = useState('');
   const [finishing, setFinishing] = useState(false);
 
-  // If the app was killed mid-hike, the persisted recording comes back: resume GPS updates.
+  // Starts GPS for every way into a recording: Start here, Start hike on a trail or route (which only set the store),
+  // and a recording that came back after the app was killed. Asks for permission first if it isn't granted yet.
   useEffect(() => {
-    if (status === 'recording') void startTracking().catch(() => undefined);
+    if (status === 'recording') void startTrackingOrWarn();
   }, [status]);
 
   const begin = async () => {
-    const permission = await requestTrackingPermissions();
-    if (!permission.granted) return Alert.alert('Location needed', 'TrailHub needs your location to record a hike.');
-    if (!permission.background) {
+    if (!(await requestTrackingPermission())) return Alert.alert('Location needed', 'TrailHub needs your location to record a hike.');
+    // Record right away (the effect above starts GPS); asking for background access can take a while to answer.
+    if (status === 'idle') start();
+    if (!(await requestBackgroundTracking())) {
       Alert.alert('Recording only while open', 'Allow "Always" location access in Settings to keep recording with the screen off.');
     }
-    if (status === 'idle') start();
-    await startTrackingOrWarn();
   };
 
   const togglePause = async () => {
     if (status === 'recording') {
       pause();
-      await stopTracking(); // saves battery during breaks
+      await stopTracking().catch(() => undefined); // saves battery during breaks
     } else {
-      resume();
-      await startTrackingOrWarn();
+      resume(); // the effect above restarts GPS
     }
   };
 
   const save = async () => {
-    await stopTracking();
+    if (status === 'idle') return; // already saved (double tap, or Done and then Save)
+    // Store the hike before anything that can fail or hang: stopping GPS must never stand between the user and the save.
     const fallback = trailName ?? `Hike on ${new Date(startedAtUtc ?? Date.now()).toLocaleDateString()}`;
     const id = finish(name.trim() || fallback);
+    void stopTracking().catch(() => undefined);
     setFinishing(false);
     setName('');
     if (!id) return Alert.alert('Nothing recorded', 'No GPS points were recorded for this hike.');
@@ -96,9 +101,9 @@ export default function RecordScreen() {
         text: 'Discard',
         style: 'destructive',
         onPress: async () => {
-          await stopTracking();
           discard();
           setFinishing(false);
+          await stopTracking().catch(() => undefined);
         },
       },
     ]);

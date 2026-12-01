@@ -76,6 +76,10 @@ jobs:
           echo "MAPBOX_ACCESS_TOKEN=${MAPBOX_ACCESS_TOKEN}" >> .env
           # Notifications only log pushes in CI; nothing is sent to Expo.
           sed -i 's/^PUSH_ENABLED=.*/PUSH_ENABLED=false/' .env
+          # The default host ports are in Linux's ephemeral range (32768-60999), so an outgoing connection on the
+          # runner can already hold one ("address already in use"). Use ports below it here.
+          printf '%s\n' '' POSTGRES_HOST_PORT=15432 REDIS_HOST_PORT=16379 RABBITMQ_HOST_PORT=15673 \
+            RABBITMQ_UI_HOST_PORT=15674 PHOTO_STORE_HOST_PORT=18333 >> .env
       - name: Start the stack
         working-directory: backend
         run: docker compose up -d --build --wait --wait-timeout 600
@@ -85,7 +89,7 @@ jobs:
           # Photo storage (SeaweedFS) has no compose healthcheck and starts after the APIs; wait for it too.
           for i in $(seq 1 90); do
             curl -sf http://localhost:8080/api/trails -H 'Authorization: Dev ci' >/dev/null \
-              && curl -sf http://localhost:58333/healthz >/dev/null && exit 0
+              && curl -sf http://localhost:18333/healthz >/dev/null && exit 0
             sleep 2
           done
           docker compose ps; docker compose logs --tail 50; exit 1
