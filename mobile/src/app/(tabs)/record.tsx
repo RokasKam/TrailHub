@@ -14,7 +14,7 @@ import { formatDistance, formatDuration, formatElevation, formatPace } from '@/l
 import { trackMetrics } from '@/lib/geo';
 import { requestBackgroundTracking, requestTrackingPermission, startTracking, stopTracking } from '@/location/tracking';
 import { useRecordingStore } from '@/stores/recording-store';
-import { useSyncStore, waitForUpload } from '@/stores/sync-store';
+import { usePendingHikes, useSyncStore, waitForUpload } from '@/stores/sync-store';
 
 function useNow(active: boolean) {
   const [now, setNow] = useState(() => Date.now());
@@ -77,7 +77,13 @@ export default function RecordScreen() {
     if (status === 'idle') return; // already saved (double tap, or Done and then Save)
     // Store the hike before anything that can fail or hang: stopping GPS must never stand between the user and the save.
     const fallback = trailName ?? `Hike on ${new Date(startedAtUtc ?? Date.now()).toLocaleDateString()}`;
-    const id = finish(name.trim() || fallback);
+    let id: string | null;
+    try {
+      id = finish(name.trim() || fallback);
+    } catch (e) {
+      // Still recording, and nothing is lost: the points are kept until they can be stored (usually the phone is full).
+      return Alert.alert('Couldn’t save the hike', `Free up some space on your phone and try again. (${(e as Error).message})`);
+    }
     void stopTracking().catch(() => undefined);
     setFinishing(false);
     setName('');
@@ -236,7 +242,8 @@ function LiveDot({ paused }: { paused: boolean }) {
 
 function PendingUploads() {
   const theme = useTheme();
-  const { pending, syncing, flush, remove } = useSyncStore();
+  const { syncing, flush, remove, claim } = useSyncStore();
+  const pending = usePendingHikes();
   if (pending.length === 0) return null;
   return (
     <Section title="Waiting to upload" action={<Button size="small" variant="tinted" icon="arrow.up.circle" label={syncing ? 'Uploading…' : 'Upload now'} onPress={() => void flush()} loading={syncing} />}>
@@ -246,9 +253,15 @@ function PendingUploads() {
             key={p.id}
             icon={p.rejected ? 'exclamationmark.triangle.fill' : 'icloud.and.arrow.up'}
             iconColor={p.rejected ? theme.danger : '#64748B'}
-            title={p.name}
-            detail={`${p.segments.reduce((n, s) => n + s.length, 0)} points · ${p.rejected ? `rejected: ${p.lastError}` : p.lastError ? 'upload failed, will retry' : 'uploads when online'}`}
-            trailing={p.rejected ? <Button size="small" variant="danger" label="Remove" onPress={() => remove(p.id)} /> : undefined}
+            title={p.name ?? 'Hike'}
+            detail={`${p.pointCount} points · ${p.ownerId === null ? 'saved before the app kept track of accounts. Upload it if it’s yours.' : p.rejected ? `rejected: ${p.lastError}` : p.lastError ? 'upload failed, will retry' : 'uploads when online'}`}
+            trailing={
+              p.ownerId === null ? (
+                <Button size="small" variant="tinted" label="It’s mine" onPress={() => claim(p.id)} />
+              ) : p.rejected ? (
+                <Button size="small" variant="danger" label="Remove" onPress={() => remove(p.id)} />
+              ) : undefined
+            }
           />
         ))}
       </List>

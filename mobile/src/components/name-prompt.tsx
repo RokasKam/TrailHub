@@ -28,10 +28,13 @@ export function NamePrompt() {
   const [closed, setClosed] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const [saving, setSaving] = useState<'save' | 'keep' | null>(null);
+  const [mountedAt] = useState(() => Date.now());
 
   const p = profile.data;
-  // Fresh from the server, not the offline cache, which may predate a name confirmed since.
-  const visible = !closed && profile.isFetchedAfterMount && p?.nameConfirmed === false && !(pathname === '/record' && recording);
+  // Fresh from the server, not the offline cache, which may predate a name confirmed since. A failed fetch also
+  // counts as "fetched after mount", so check that the data itself was replaced.
+  const fresh = profile.isFetchedAfterMount && profile.dataUpdatedAt >= mountedAt;
+  const visible = !closed && fresh && p?.nameConfirmed === false && !(pathname === '/record' && recording);
   const current = p?.displayName ?? '';
   const name = draft ?? current;
 

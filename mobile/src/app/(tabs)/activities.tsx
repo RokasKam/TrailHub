@@ -16,7 +16,7 @@ import { ApiError } from '@/lib/api';
 import { formatDate, formatDistance, formatDuration, formatElevation } from '@/lib/format';
 import type { AppIcon } from '@/lib/icons';
 import { pickGpxFile } from '@/lib/pick-gpx';
-import { useSyncStore } from '@/stores/sync-store';
+import { usePendingHikes } from '@/stores/sync-store';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -43,7 +43,7 @@ function MyHikes({ toggle }: { toggle: ReactNode }) {
   const stats = useStatistics();
   const activities = useActivities();
   const importGpx = useImportActivityGpx();
-  const pendingCount = useSyncStore((s) => s.pending.length);
+  const pendingCount = usePendingHikes().length;
 
   const pickGpx = async () => {
     const file = await pickGpxFile();

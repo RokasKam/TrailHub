@@ -6,12 +6,15 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { api, ApiError } from '@/lib/api';
 import { requestBackgroundTracking } from '@/location/tracking';
+import { currentUserId } from '@/stores/account-store';
 
 export const GROUP_SHARING_TASK = 'trailhub-group-location-sharing';
 
 type GroupSharingState = {
   /** Groups the user is sharing their live location with. Persisted so sharing survives app restarts. */
   groupIds: string[];
+  /** The account that turned sharing on. Nobody else's location may be sent to its groups. */
+  ownerId: string | null;
   add: (groupId: string) => void;
   remove: (groupId: string) => void;
 };
@@ -20,7 +23,8 @@ export const useGroupSharingStore = create<GroupSharingState>()(
   persist(
     (set) => ({
       groupIds: [],
-      add: (groupId) => set((s) => ({ groupIds: s.groupIds.includes(groupId) ? s.groupIds : [...s.groupIds, groupId] })),
+      ownerId: null,
+      add: (groupId) => set((s) => ({ ownerId: currentUserId() ?? s.ownerId, groupIds: s.groupIds.includes(groupId) ? s.groupIds : [...s.groupIds, groupId] })),
       remove: (groupId) => set((s) => ({ groupIds: s.groupIds.filter((id) => id !== groupId) })),
     }),
     { name: 'group-location-sharing', storage: createJSONStorage(() => AsyncStorage) },
@@ -55,8 +59,10 @@ TaskManager.defineTask<{ locations: Location.LocationObject[] }>(GROUP_SHARING_T
   if (!useGroupSharingStore.persist.hasHydrated()) await useGroupSharingStore.persist.rehydrate();
 
   const latest = data.locations[data.locations.length - 1];
-  const { groupIds } = useGroupSharingStore.getState();
-  if (groupIds.length === 0) {
+  const { groupIds, ownerId } = useGroupSharingStore.getState();
+  const userId = currentUserId();
+  // Someone else is signed in: not theirs to share. (Null: started in the background, before the account is loaded.)
+  if (groupIds.length === 0 || (userId && ownerId && userId !== ownerId)) {
     await Location.stopLocationUpdatesAsync(GROUP_SHARING_TASK).catch(() => undefined);
     return;
   }
@@ -99,4 +105,18 @@ export async function stopGroupSharing(groupId: string) {
   if (useGroupSharingStore.getState().groupIds.length === 0) {
     await Location.stopLocationUpdatesAsync(GROUP_SHARING_TASK).catch(() => undefined);
   }
+}
+
+/** Turns sharing off everywhere on this phone. With `notify`, also removes the position from the groups' maps. */
+export async function stopAllGroupSharing({ notify }: { notify: boolean }) {
+  if (!useGroupSharingStore.persist.hasHydrated()) await useGroupSharingStore.persist.rehydrate();
+  const { groupIds } = useGroupSharingStore.getState();
+  useGroupSharingStore.setState({ groupIds: [], ownerId: null });
+  await Location.stopLocationUpdatesAsync(GROUP_SHARING_TASK).catch(() => undefined);
+  if (!notify) return;
+  // Don't hold up sign-out when offline; positions expire on the server after 15 minutes anyway.
+  await Promise.race([
+    Promise.all(groupIds.map((id) => api(`/api/groups/${id}/locations/mine`, { method: 'DELETE' }).catch(() => undefined))),
+    new Promise((resolve) => setTimeout(resolve, 4000)),
+  ]);
 }

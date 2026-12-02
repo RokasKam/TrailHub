@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Switch, View } from 'react-native';
+import { Alert, StyleSheet, Switch, View } from 'react-native';
 
 import { useContentModerationQueue } from '@/api/feed';
 import { useNotificationPreferences, useUpdateNotificationPreferences } from '@/api/notifications';
 import { useAchievements, useProfile, useUpdatePreferences, useUpdateProfile } from '@/api/profile';
 import { useModerationQueue, usePhotoModerationQueue } from '@/api/trails';
+import { signOutWarning } from '@/auth/account-change';
 import { useSession } from '@/auth/session';
 import { ThemedText } from '@/components/themed-text';
 import { Button, Card, Icon, IconButton, Input, List, ListRow, QueryState, Screen, Section, Segmented, Stat, StatRow } from '@/components/ui';
@@ -33,12 +34,22 @@ export default function ProfileScreen() {
   const [displayName, setDisplayName] = useState('');
   const [homeRegion, setHomeRegion] = useState('');
 
+  const confirmSignOut = () => {
+    const leave = () => void signOut().catch((e: Error) => Alert.alert('Couldn’t sign out', e.message));
+    const warning = signOutWarning();
+    if (!warning) return leave();
+    Alert.alert('Sign out?', warning, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Sign out', style: 'destructive', onPress: leave },
+    ]);
+  };
+
   if (!profile.data) {
     return (
       <Screen tabBar>
         <QueryState isLoading={profile.isLoading} error={profile.error} onRetry={() => profile.refetch()} />
         <List>
-          <ListRow title="Sign out" destructive onPress={signOut} />
+          <ListRow title="Sign out" destructive onPress={confirmSignOut} />
         </List>
       </Screen>
     );
@@ -181,7 +192,7 @@ export default function ProfileScreen() {
       <NotificationSettings />
 
       <List>
-        <ListRow title="Sign out" destructive onPress={signOut} />
+        <ListRow title="Sign out" destructive onPress={confirmSignOut} />
       </List>
     </Screen>
   );

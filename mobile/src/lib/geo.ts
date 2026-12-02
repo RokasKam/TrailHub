@@ -13,7 +13,9 @@ export function haversineMeters(a: { latitude: number; longitude: number }, b: {
 
 const ELEVATION_NOISE_M = 3;
 
-export function trackMetrics(segments: TrackPoint[][], now = Date.now()) {
+/** Distance, gain and moving time. Pass `now` while recording so the open segment keeps counting; leave it out
+ * (paused, finished) and every segment ends at its last fix. */
+export function trackMetrics(segments: TrackPoint[][], now?: number) {
   let distance = 0;
   let gain = 0;
   let movingMs = 0;
@@ -30,8 +32,8 @@ export function trackMetrics(segments: TrackPoint[][], now = Date.now()) {
       } else if (anchor - ele >= ELEVATION_NOISE_M) anchor = ele;
     }
     if (points.length > 0) {
-      // The open (last) segment keeps counting until now; closed ones end at their last fix.
-      const isOpen = index === segments.length - 1;
+      // While recording, the open (last) segment keeps counting until now; otherwise it ends at its last fix.
+      const isOpen = now != null && index === segments.length - 1;
       const end = isOpen ? now : Date.parse(points[points.length - 1].timestampUtc);
       movingMs += end - Date.parse(points[0].timestampUtc);
     }

@@ -213,6 +213,11 @@ event. Membership snapshots are processed one at a time, which prevents duplicat
 joined at once. A snapshot older than the one already applied is ignored. Failed messages retry with exponential
 back-off.
 
+Events go through a transactional outbox (MassTransit EF outbox) in the five services that publish them: `PublishAsync`
+adds the event to the service's database, the next `SaveChangesAsync` commits it with the change, and a background
+service delivers it to RabbitMQ. Saving works while RabbitMQ is down, and no event is lost. Services must therefore
+publish **before** they save. Consumers in those services use the inbox, so a message delivered twice is handled once.
+
 ## Mobile code structure
 
 Expo SDK 58 with Expo Router (file-based routes), the React Compiler and the new architecture. It runs in a development
@@ -236,8 +241,9 @@ mobile/
                               profile, live-location (SignalR)
     components/               ui.tsx (Screen, Card, Button, Chip, Segmented, Icon, …), trail-map.tsx (Mapbox),
                               charts, photo gallery and viewer, report sheet, share sheet, trip checklist and packing, …
-    stores/                   Zustand: recording-store (active hike, saved to disk so it survives crashes),
-                              sync-store (upload outbox, saved to disk), planner-store (last multi-day plan, memory only)
+    stores/                   Zustand: account-store (who is signed in, for code outside React), recording-store (active hike),
+                              sync-store (upload outbox), planner-store (last multi-day plan, memory only)
+    storage/                  hike-db (SQLite: the recording and the upload outbox), import from older versions
     location/                 background location tasks: hike recording, group location sharing
     auth/session.tsx          Auth0 session, token refresh, development-auth mode
     lib/                      api client (problem details → ApiError), query client and disk persistence,
@@ -356,10 +362,12 @@ token in the Keychain/Keystore and renews access tokens transparently.
 
 ## Offline behaviour
 
-- **Recording** runs fully on the device in a background location task. The track is saved after every GPS batch, so a
-  crash or the OS killing the app doesn't lose it.
+- **Recording** runs fully on the device in a background location task. Every GPS batch is
+  appended to SQLite, so a crash or the OS killing the app doesn't lose it and long trips don't outgrow storage.
 - **Uploads go through an outbox.** Finished hikes are sent with `PUT /api/activities/{client-generated id}`, so
   retries are idempotent. Uploads resume when connectivity returns, and a rejected upload is kept for the user.
+- **Every hike belongs to the account that recorded it** and only uploads to that one. Signing out finishes a running
+  recording and stops live location sharing; what hasn't uploaded waits on the phone for that account.
 - **Trails and planned routes** (details, routes, elevation, stats) are cached on disk for 7 days. **Save offline**
   also downloads Mapbox map tiles (zoom 10–15) around the route.
 
@@ -373,6 +381,4 @@ until you stop it or leave the group.
 
 ## Not built yet
 
-- **Transactional outbox.** The MassTransit EF outbox would guarantee an event can't be lost between the database
-  commit and publishing.
 - **Android testing.** Android builds and runs, but only the sign-in screen has been checked.

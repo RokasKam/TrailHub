@@ -4,6 +4,7 @@ import { Auth0Provider, useAuth0 } from 'react-native-auth0';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { prepareSignOut, setAccount } from '@/auth/account-change';
 import { config } from '@/config';
 import { setAuthHeaderProvider } from '@/lib/api';
 import { queryClient } from '@/lib/query-client';
@@ -59,6 +60,11 @@ function Auth0Session({ children }: PropsWithChildren) {
     });
   }, [getCredentials]);
 
+  const accountId = user?.sub ?? null;
+  useEffect(() => {
+    if (!isLoading) void setAccount(accountId);
+  }, [isLoading, accountId]);
+
   const session = useMemo<Session>(
     () => ({
       status: isLoading ? 'loading' : user ? 'signedIn' : 'signedOut',
@@ -75,7 +81,8 @@ function Auth0Session({ children }: PropsWithChildren) {
         );
       },
       signOut: async () => {
-        await unregisterForPush(); // first, while the token still authenticates the DELETE
+        await prepareSignOut(); // these two first, while the token still authenticates their requests
+        await unregisterForPush();
         await clearSession({}, { customScheme: config.auth0.customScheme });
         queryClient.clear();
       },
@@ -109,12 +116,17 @@ function DevelopmentSession({ children }: PropsWithChildren) {
     });
   }, []);
 
+  useEffect(() => {
+    if (hydrated) void setAccount(userId);
+  }, [hydrated, userId]);
+
   const session = useMemo<Session>(
     () => ({
       status: !hydrated ? 'loading' : userId ? 'signedIn' : 'signedOut',
       user: userId ? { id: userId, name: userId } : null,
       signIn: async (options) => setUserId((options?.name || 'dev-hiker').trim().toLowerCase().replace(/\s+/g, '-')),
       signOut: async () => {
+        await prepareSignOut();
         await unregisterForPush();
         setUserId(null);
         queryClient.clear();

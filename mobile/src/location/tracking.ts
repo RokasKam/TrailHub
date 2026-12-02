@@ -3,7 +3,7 @@ import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
 import type { TrackPoint } from '@/lib/types';
-import { useRecordingStore } from '@/stores/recording-store';
+import { hikesReady, useRecordingStore } from '@/stores/recording-store';
 
 export const LOCATION_TASK = 'trailhub-location-tracking';
 
@@ -14,9 +14,9 @@ const MAX_ACCURACY_METERS = 40;
 // runtime and deliver locations while the app is in the background or the screen is locked.
 TaskManager.defineTask<{ locations: Location.LocationObject[] }>(LOCATION_TASK, async ({ data, error }) => {
   if (error || !data) return;
-  // If the OS relaunched the app in the background just to deliver locations, the persisted
-  // recording may not be loaded yet; without this the store reads "idle" and points are dropped.
-  if (!useRecordingStore.persist.hasHydrated()) await useRecordingStore.persist.rehydrate();
+  // A recording started by an older app version may still be on its way into the database; without this the store
+  // reads "idle" and points are dropped.
+  await hikesReady;
   const points: TrackPoint[] = data.locations
     .filter((l) => (l.coords.accuracy ?? 0) <= MAX_ACCURACY_METERS)
     .map((l) => ({
