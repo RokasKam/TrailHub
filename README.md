@@ -239,6 +239,7 @@ mobile/
       moderation.tsx            moderator queue (Trails | Photos | Comments)
     api/                      TanStack Query hooks per area: trails, routes, planning, activities, feed, gear,
                               profile, live-location (SignalR)
+      generated/schemas.ts      API types generated from openapi/ (don't edit; `npm run api-types`)
     components/               ui.tsx (Screen, Card, Button, Chip, Segmented, Icon, …), trail-map.tsx (Mapbox),
                               charts, photo gallery and viewer, report sheet, share sheet, trip checklist and packing, …
     stores/                   Zustand: account-store (who is signed in, for code outside React), recording-store (active hike),
@@ -247,8 +248,12 @@ mobile/
     location/                 background location tasks: hike recording, group location sharing
     auth/session.tsx          Auth0 session, token refresh, development-auth mode
     lib/                      api client (problem details → ApiError), query client and disk persistence,
-                              shared types, icons (SF Symbol ↔ Material Symbol), formatting, geo helpers
+                              API types named for the app (types.ts), icons (SF Symbol ↔ Material Symbol),
+                              formatting, geo helpers
     constants/theme.ts        colours, spacing, typography (light and dark)
+  openapi/                    the backend's OpenAPI documents, one per service (saved; CI checks they're current)
+  scripts/api-types.mjs       downloads the documents and generates src/api/generated/schemas.ts
+  test/                       Jest helpers: expo-sqlite over Node's SQLite, "start the app", GPS fixes
   plugins/                    config plugin fixing Auth0 for SDK 58
   patches/                    patch-package fix for @rnmapbox/maps (map views were being recycled)
   app.config.ts               app config: Mapbox, Auth0, location, image picker, …
@@ -257,6 +262,10 @@ mobile/
 - **Server data** lives in TanStack Query. Most of it is saved to disk for 7 days so trails, routes and trips open
   offline. Social data (feed, posts, moderation queues) is never saved to disk. Only device state lives in Zustand:
   the hike being recorded, the upload outbox and the last multi-day plan.
+- **API types** come from the backend. Swashbuckle describes every request and response exactly (which fields can be
+  null, enums as string unions, doc comments), `npm run api-types -- --fetch http://localhost:8080` saves the
+  documents and generates TypeScript from them, and `src/lib/types.ts` gives them app names. A server change the app
+  doesn't handle then fails the type check; CI also fails if the saved documents differ from what the services serve.
 - **Icons** are typed as `AppIcon` (`src/lib/icons.ts`). Each name maps an SF Symbol (iOS) to a Material Symbol
   (Android), and using an unmapped icon fails the type check.
 - **Maps.** Mapbox draws every map. Trails and routes can be saved for offline use as Mapbox offline packs.
@@ -269,15 +278,22 @@ mobile/
 | Unit tests (domain rules: trails, hikes, trips, groups, routing, planner, gear, feed, moderation; notification batching, preferences and the Expo sender) | `backend/tests/TrailHub.UnitTests` | `./build.sh 'dotnet test TrailHub.slnx'` |
 | Architecture tests (layering, dependencies, no nested types, controllers → services) | `backend/tests/TrailHub.ArchitectureTests` | same |
 | Smoke test: 52 checks through the gateway | `backend/scripts/smoke-test.sh` | stack in `AUTH_MODE=Development` |
-| Feature suites: SignalR, group trips, gear lists, trip expenses, notifications, readable names, hike feed, route sharing, moderation, content moderation | `backend/scripts/*-test.mjs` | `node scripts/<name>.mjs` |
+| Feature suites: SignalR, group trips, gear lists, trip expenses, notifications, readable names, hike feed, route sharing, moderation, content moderation, event outbox (RabbitMQ outage), rate limits | `backend/scripts/*-test.mjs` | `node scripts/<name>.mjs` |
 | API sweep: calls every endpoint (119 operations), checks statuses and error shapes, fails if one is skipped | `backend/scripts/api-sweep.mjs` | `node scripts/api-sweep.mjs` |
 | Mobile type check and lint | `mobile/` | `npx tsc --noEmit && npx expo lint` |
+| Mobile tests (Jest): recording, crash recovery, pause/resume, upload queue and retries, account switching and sign-out, import from older versions, the hike database's SQL, track metrics | `mobile/src/**/*.test.ts` | `npm test` |
+| API types match the backend | `mobile/openapi`, `mobile/src/api/generated` | `npm run api-types -- --check [--fetch <gateway>]` |
 
 **CI** (`.github/workflows/ci.yml`) runs on every push and pull request in three jobs:
 1. **Backend:** a Release build with warnings as errors, then the unit and architecture tests.
-2. **Mobile:** type check and lint.
-3. **End-to-end:** starts the whole Docker stack in development auth and runs every script above. Route-related suites
+2. **Mobile:** API types match the saved documents, type check, lint, Jest tests.
+3. **End-to-end:** starts the whole Docker stack in development auth, checks the saved OpenAPI documents match what
+   the services serve, and runs every script above. Route-related suites
    need the `MAPBOX_ACCESS_TOKEN` repository secret.
+
+**Dependabot** (`.github/dependabot.yml`) opens weekly update pull requests for npm, NuGet, Docker base images and
+GitHub Actions, grouped by family. Expo SDK packages, React and React Native are left out: they move together with
+`npx expo install expo@<version> --fix` and `npx expo-doctor`.
 
 **CD** (`.github/workflows/cd.yml`) runs after CI passes on `main`. It builds one container image per service plus the
 gateway and pushes them to GHCR as `ghcr.io/<owner>/trailhub-<service>`.

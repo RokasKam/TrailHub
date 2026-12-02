@@ -1,0 +1,416 @@
+{
+  "components": {
+    "schemas": {
+      "Microsoft.AspNetCore.Mvc.ProblemDetails": {
+        "additionalProperties": {},
+        "properties": {
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instance": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Weather.Application.Responses.DailyForecastResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.HikingAssessment"
+              }
+            ]
+          },
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.WeatherCondition"
+              }
+            ]
+          },
+          "forecast": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.DailyForecast"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assessment",
+          "condition",
+          "forecast"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Weather.Application.Responses.ForecastResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.CurrentConditions"
+              }
+            ]
+          },
+          "currentCondition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.WeatherCondition"
+              }
+            ]
+          },
+          "daily": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Weather.Application.Responses.DailyForecastResponse"
+            },
+            "type": "array"
+          },
+          "elevationMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "timeZone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "current",
+          "currentCondition",
+          "daily",
+          "elevationMeters",
+          "latitude",
+          "longitude",
+          "timeZone"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Weather.Domain.Forecasts.CurrentConditions": {
+        "additionalProperties": false,
+        "properties": {
+          "apparentTemperatureC": {
+            "format": "double",
+            "type": "number"
+          },
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.WeatherCondition"
+              }
+            ],
+            "readOnly": true
+          },
+          "isDay": {
+            "type": "boolean"
+          },
+          "observedAtLocal": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "precipitationMm": {
+            "format": "double",
+            "type": "number"
+          },
+          "relativeHumidityPercent": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "temperatureC": {
+            "format": "double",
+            "type": "number"
+          },
+          "weatherCode": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "windGustsKmh": {
+            "format": "double",
+            "type": "number"
+          },
+          "windSpeedKmh": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "apparentTemperatureC",
+          "condition",
+          "isDay",
+          "observedAtLocal",
+          "precipitationMm",
+          "relativeHumidityPercent",
+          "temperatureC",
+          "weatherCode",
+          "windGustsKmh",
+          "windSpeedKmh"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Weather.Domain.Forecasts.DailyForecast": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.WeatherCondition"
+              }
+            ],
+            "readOnly": true
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "maxTemperatureC": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxWindGustsKmh": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxWindSpeedKmh": {
+            "format": "double",
+            "type": "number"
+          },
+          "minTemperatureC": {
+            "format": "double",
+            "type": "number"
+          },
+          "precipitationMm": {
+            "format": "double",
+            "type": "number"
+          },
+          "precipitationProbabilityPercent": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sunriseLocal": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "sunsetLocal": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "uvIndexMax": {
+            "format": "double",
+            "type": "number"
+          },
+          "weatherCode": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "condition",
+          "date",
+          "maxTemperatureC",
+          "maxWindGustsKmh",
+          "maxWindSpeedKmh",
+          "minTemperatureC",
+          "precipitationMm",
+          "precipitationProbabilityPercent",
+          "sunriseLocal",
+          "sunsetLocal",
+          "uvIndexMax",
+          "weatherCode"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Weather.Domain.Forecasts.HikingAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "suitability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Weather.Domain.Forecasts.HikingSuitability"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "suitability",
+          "warnings"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Weather.Domain.Forecasts.HikingSuitability": {
+        "enum": [
+          "Good",
+          "Caution",
+          "Poor"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Weather.Domain.Forecasts.WeatherCondition": {
+        "enum": [
+          "Clear",
+          "PartlyCloudy",
+          "Overcast",
+          "Fog",
+          "Drizzle",
+          "Rain",
+          "FreezingRain",
+          "Snow",
+          "Showers",
+          "Thunderstorm",
+          "Unknown"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "description": "Auth0 access token (audience = the TrailHub API identifier).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "TrailHub Weather API",
+    "version": "v1"
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/api/weather": {
+      "get": {
+        "description": "Responses are cached for 20 minutes per ~1 km grid cell.",
+        "parameters": [
+          {
+            "description": "Latitude.",
+            "in": "query",
+            "name": "lat",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Longitude.",
+            "in": "query",
+            "name": "lon",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Trail or summit elevation in meters; the forecast is downscaled to it.",
+            "in": "query",
+            "name": "elevation",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "First day to include (yyyy-MM-dd, location's time zone), e.g. a trip's start.",
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day to include.",
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Weather.Application.Responses.ForecastResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Current conditions and up to 16 days of forecast for a location.",
+        "tags": [
+          "Weather"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Weather"
+    }
+  ]
+}

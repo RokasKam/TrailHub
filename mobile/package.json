@@ -2,6 +2,30 @@
   "name": "my-app",
   "version": "1.0.0",
   "main": "expo-router/entry",
+  "scripts": {
+    "start": "watchman watch-project . >/dev/null 2>&1; expo start --dev-client",
+    "reset-project": "node ./scripts/reset-project.js",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "postinstall": "patch-package",
+    "test": "jest",
+    "api-types": "node scripts/api-types.mjs"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "setupFiles": [
+      "<rootDir>/test/setup.ts"
+    ],
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "testMatch": [
+      "<rootDir>/src/**/*.test.ts",
+      "<rootDir>/test/**/*.test.ts"
+    ]
+  },
   "dependencies": {
     "@expo/ui": "~58.0.30",
     "@microsoft/signalr": "^10.0.11",
@@ -51,20 +75,19 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@react-native/jest-preset": "^0.88.1",
+    "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
     "patch-package": "^8.0.1",
     "typescript": "~6.0.3"
   },
-  "scripts": {
-    "start": "watchman watch-project . >/dev/null 2>&1; expo start --dev-client",
-    "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo run:android",
-    "ios": "expo run:ios",
-    "web": "expo start --web",
-    "lint": "expo lint",
-    "postinstall": "patch-package"
+  "overrides": {
+    "glob@>=9.0.0 <14.0.6": "^14.0.7",
+    "minimatch@>=9.0.0 <11.0.8": "^11.0.8"
   },
   "private": true
 }

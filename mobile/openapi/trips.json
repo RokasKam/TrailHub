@@ -1,0 +1,3511 @@
+{
+  "components": {
+    "schemas": {
+      "Microsoft.AspNetCore.Mvc.ProblemDetails": {
+        "additionalProperties": {},
+        "properties": {
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instance": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.ChecklistClaimRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "claim"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.ChecklistDoneRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "isDone": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isDone"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.ChecklistItemRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Trips.ChecklistItemKind"
+              }
+            ],
+            "nullable": true
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.ChecklistItemsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Domain.Gear.GearItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.CreateTripRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "groupId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "endDate",
+          "groupId",
+          "name",
+          "startDate"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.CustomShareRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "In the expense's currency.",
+            "format": "double",
+            "type": "number"
+          },
+          "userId": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.ExpenseRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "In Currency, at most two decimals.",
+            "format": "double",
+            "type": "number"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Expenses.ExpenseCategory"
+              }
+            ],
+            "description": "Defaults to `Other`.",
+            "nullable": true
+          },
+          "currency": {
+            "nullable": true,
+            "type": "string"
+          },
+          "customShares": {
+            "description": "Custom split: each person's amount in Currency, adding up to Amount.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.CustomShareRequest"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "paidBy": {
+            "nullable": true,
+            "type": "string"
+          },
+          "participants": {
+            "description": "Equal split: who shares it (user ids).",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "rate": {
+            "description": "Trip-currency units per one Currency; required when it isn't the trip currency, ignored otherwise.",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "splitMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Expenses.SplitMode"
+              }
+            ],
+            "description": "Defaults to `Equal`.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "amount",
+          "category",
+          "currency",
+          "customShares",
+          "date",
+          "description",
+          "paidBy",
+          "participants",
+          "rate",
+          "splitMode"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.GearListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Domain.Gear.GearItem"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.GearSuggestionsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "hotelNights": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "hutNights": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "longestDayMinutes": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "maxElevationMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "tentNights": {
+            "description": "From the trip's planned route, if the app has it; otherwise guessed from the days' overnight names.",
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hotelNights",
+          "hutNights",
+          "longestDayMinutes",
+          "maxElevationMeters",
+          "tentNights"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.PaymentRequest": {
+        "additionalProperties": false,
+        "description": "From paid To this amount in the trip currency.",
+        "properties": {
+          "amount": {
+            "format": "double",
+            "type": "number"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "from": {
+            "nullable": true,
+            "type": "string"
+          },
+          "to": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "date",
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.SaveAsGearListRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.TripCurrencyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.TripDatesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "endDate",
+          "startDate"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.TripDayRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "overnight": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "notes",
+          "overnight"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.TripDetailsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.TripGroupRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "groupId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "groupId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Requests.TripRouteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "routeId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "routeId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.BalanceResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "isMe": {
+            "type": "boolean"
+          },
+          "net": {
+            "description": "Paid − share + payments sent − payments received; above zero means others owe them.",
+            "format": "double",
+            "type": "number"
+          },
+          "paid": {
+            "description": "Expenses they paid.",
+            "format": "double",
+            "type": "number"
+          },
+          "share": {
+            "description": "Their part of all expenses.",
+            "format": "double",
+            "type": "number"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "isMe",
+          "net",
+          "paid",
+          "share",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.ChecklistItemResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "addedBy": {
+            "type": "string"
+          },
+          "canRemove": {
+            "type": "boolean"
+          },
+          "claimedBy": {
+            "nullable": true,
+            "type": "string"
+          },
+          "claimedByName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "isDone": {
+            "description": "For personal items, whether the viewer has packed theirs; for shared items, whether the person bringing it has.",
+            "type": "boolean"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Trips.ChecklistItemKind"
+              }
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "addedBy",
+          "canRemove",
+          "claimedBy",
+          "claimedByName",
+          "id",
+          "isDone",
+          "kind",
+          "text"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.CurrencyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.ExchangeRateResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "The rate's actual date, e.g. the previous business day.",
+            "format": "date",
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "rate": {
+            "description": "Units of To per one From.",
+            "format": "double",
+            "type": "number"
+          },
+          "source": {
+            "description": "Who published the rate, e.g. \"ECB\".",
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "from",
+          "rate",
+          "source",
+          "to"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.ExpenseResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "In Currency.",
+            "format": "double",
+            "type": "number"
+          },
+          "amountInTripCurrency": {
+            "format": "double",
+            "type": "number"
+          },
+          "canEdit": {
+            "description": "Whether the caller may change or delete it.",
+            "type": "boolean"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Expenses.ExpenseCategory"
+              }
+            ]
+          },
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "paidBy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PersonResponse"
+              }
+            ]
+          },
+          "rate": {
+            "description": "Trip-currency units per one Currency; 1 for the trip currency.",
+            "format": "double",
+            "type": "number"
+          },
+          "shares": {
+            "description": "In the trip currency; they add up to AmountInTripCurrency.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.ExpenseShareResponse"
+            },
+            "type": "array"
+          },
+          "splitMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Expenses.SplitMode"
+              }
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "amountInTripCurrency",
+          "canEdit",
+          "category",
+          "createdAtUtc",
+          "createdBy",
+          "currency",
+          "date",
+          "description",
+          "id",
+          "paidBy",
+          "rate",
+          "shares",
+          "splitMode"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.ExpenseShareResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "In the trip currency.",
+            "format": "double",
+            "type": "number"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "displayName",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.ExpenseSummaryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "expenseCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "myNet": {
+            "description": "The caller's balance: above zero means others owe them.",
+            "format": "double",
+            "type": "number"
+          },
+          "total": {
+            "description": "Everything spent, in the trip currency.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "expenseCount",
+          "myNet",
+          "total"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.GearListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "A GUID for your own lists; `starter:…` for the built-in ones.",
+            "type": "string"
+          },
+          "isStarter": {
+            "description": "Built-in and read-only; save a copy to change it.",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Domain.Gear.GearItem"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "updatedAtUtc": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "isStarter",
+          "items",
+          "name",
+          "updatedAtUtc"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.PaymentResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "In the trip currency.",
+            "format": "double",
+            "type": "number"
+          },
+          "canDelete": {
+            "description": "Whether the caller may delete it.",
+            "type": "boolean"
+          },
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "from": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PersonResponse"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "recordedBy": {
+            "type": "string"
+          },
+          "to": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PersonResponse"
+              }
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "canDelete",
+          "createdAtUtc",
+          "date",
+          "from",
+          "id",
+          "recordedBy",
+          "to"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.PersonResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "description": "Their current name, the last one they had on the trip, or \"Former member\".",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.SettlementSuggestionResponse": {
+        "additionalProperties": false,
+        "description": "A payment that helps settle up: TrailHub.Trips.Application.Responses.SettlementSuggestionResponse.From pays TrailHub.Trips.Application.Responses.SettlementSuggestionResponse.To this amount in the trip currency.",
+        "properties": {
+          "amount": {
+            "format": "double",
+            "type": "number"
+          },
+          "from": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PersonResponse"
+              }
+            ]
+          },
+          "to": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PersonResponse"
+              }
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.TripDayResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "format": "date",
+            "type": "string"
+          },
+          "dayNumber": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "overnight": {
+            "nullable": true,
+            "type": "string"
+          },
+          "trailIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "dayNumber",
+          "notes",
+          "overnight",
+          "trailIds"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.TripExpensesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "balances": {
+            "description": "Everyone on the trip, plus people who left but still have a balance.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.BalanceResponse"
+            },
+            "type": "array"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "expenses": {
+            "description": "Newest date first.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.ExpenseResponse"
+            },
+            "type": "array"
+          },
+          "participants": {
+            "description": "Who can pay, share costs and settle up now.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PersonResponse"
+            },
+            "type": "array"
+          },
+          "payments": {
+            "description": "Newest first.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PaymentResponse"
+            },
+            "type": "array"
+          },
+          "suggestions": {
+            "description": "Few payments that settle everyone up.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.SettlementSuggestionResponse"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": "Everything spent, in the trip currency.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "balances",
+          "currency",
+          "expenses",
+          "participants",
+          "payments",
+          "suggestions",
+          "total"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.TripMemberResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "isOwner": {
+            "type": "boolean"
+          },
+          "personalDone": {
+            "description": "How many personal items this member has ticked.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "isOwner",
+          "personalDone",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.TripResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "checklist": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.ChecklistItemResponse"
+            },
+            "type": "array"
+          },
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO 4217 code expenses are kept in.",
+            "type": "string"
+          },
+          "dayCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripDayResponse"
+            },
+            "type": "array"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "expenseSummary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.ExpenseSummaryResponse"
+              }
+            ],
+            "description": "Total spent and the caller's balance, in Currency."
+          },
+          "groupId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "groupName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "isOwner": {
+            "type": "boolean"
+          },
+          "members": {
+            "description": "The linked group's members with their packing progress; empty for private trips.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripMemberResponse"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "routeId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Trips.TripStatus"
+              }
+            ]
+          }
+        },
+        "required": [
+          "checklist",
+          "createdAtUtc",
+          "currency",
+          "dayCount",
+          "days",
+          "description",
+          "endDate",
+          "expenseSummary",
+          "groupId",
+          "groupName",
+          "id",
+          "isOwner",
+          "members",
+          "name",
+          "ownerId",
+          "routeId",
+          "startDate",
+          "status"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Application.Responses.TripSummaryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "dayCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "groupId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "groupName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "isOwner": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sharedUnclaimed": {
+            "description": "Group gear nobody has said they'll bring yet.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Trips.TripStatus"
+              }
+            ]
+          },
+          "trailCount": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "dayCount",
+          "endDate",
+          "groupId",
+          "groupName",
+          "id",
+          "isOwner",
+          "name",
+          "sharedUnclaimed",
+          "startDate",
+          "status",
+          "trailCount"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Domain.Expenses.ExpenseCategory": {
+        "enum": [
+          "Accommodation",
+          "Food",
+          "Transport",
+          "Gear",
+          "Fees",
+          "Other"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trips.Domain.Expenses.SplitMode": {
+        "enum": [
+          "Equal",
+          "Custom"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trips.Domain.Gear.GearItem": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Trips.ChecklistItemKind"
+              }
+            ],
+            "description": "Personal: everyone brings their own. Shared: one person brings it for the group."
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Domain.Gear.GearSuggestion": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trips.Domain.Trips.ChecklistItemKind"
+              }
+            ]
+          },
+          "reason": {
+            "description": "Why it's suggested, shown under the item (\"3 nights in huts\").",
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "reason",
+          "text"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trips.Domain.Trips.ChecklistItemKind": {
+        "enum": [
+          "Personal",
+          "Shared"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trips.Domain.Trips.TripStatus": {
+        "enum": [
+          "Planned",
+          "Completed",
+          "Cancelled"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "description": "Auth0 access token (audience = the TrailHub API identifier).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "TrailHub Trips API",
+    "version": "v1"
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/api/trips": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Only trips shared with this group (you must be a member).",
+            "in": "query",
+            "name": "groupId",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripSummaryResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "The caller's own trips and trips shared with their groups, by start date.",
+        "tags": [
+          "Trips"
+        ]
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.CreateTripRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.CreateTripRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.CreateTripRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Creates a trip with one empty day plan per date (max 30 days), optionally shared with a group.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/currencies": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.CurrencyResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Currencies expenses can be entered in.",
+        "tags": [
+          "TripExpenses"
+        ]
+      }
+    },
+    "/api/trips/exchange-rate": {
+      "get": {
+        "description": "The response's date is the rate's own (the previous business day on weekends; today's rate for future dates).",
+        "parameters": [
+          {
+            "description": "The expense currency, e.g. `CHF`.",
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The trip currency, e.g. `EUR`.",
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The expense date (YYYY-MM-DD); today when left out.",
+            "in": "query",
+            "name": "date",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.ExchangeRateResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "A suggested rate: units of `to` per one `from` on `date` (ECB reference rates).",
+        "tags": [
+          "TripExpenses"
+        ]
+      }
+    },
+    "/api/trips/gear-lists": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.GearListResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Your gear lists, then the starter lists.",
+        "tags": [
+          "GearLists"
+        ]
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearListRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearListRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearListRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.GearListResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Creates a gear list. Blank and duplicate items are dropped.",
+        "tags": [
+          "GearLists"
+        ]
+      }
+    },
+    "/api/trips/gear-lists/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Deletes a gear list. Trips it was added to keep their items.",
+        "tags": [
+          "GearLists"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearListRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearListRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearListRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.GearListResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Replaces a gear list's name and items.",
+        "tags": [
+          "GearLists"
+        ]
+      }
+    },
+    "/api/trips/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Deletes a trip.",
+        "tags": [
+          "Trips"
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "A trip with its day plans and checklist.",
+        "tags": [
+          "Trips"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDetailsRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDetailsRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDetailsRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Renames the trip or edits its description.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/cancel": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Cancels the trip. It becomes read-only.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/checklist": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistItemRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistItemRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistItemRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Adds a checklist item: `Personal` (everyone brings their own, the default) or `Shared` group gear.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/checklist/bulk": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistItemsRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistItemsRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistItemsRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Adds several checklist items at once (e.g. picked suggestions). Items already on the list are skipped.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/checklist/from-list/{listId}": {
+      "post": {
+        "description": "On a private trip, group gear is added as personal items.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "listId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Copies a gear list (yours, or a starter list like `starter:hut-trip`) into the checklist, skipping items it already has.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/checklist/save-as-list": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.SaveAsGearListRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.SaveAsGearListRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.SaveAsGearListRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.GearListResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Saves the trip's checklist as one of your gear lists.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/checklist/{itemId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "itemId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Removes a checklist item. The owner can remove any item, others only the ones they added.",
+        "tags": [
+          "Trips"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "itemId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistDoneRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistDoneRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistDoneRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Ticks or unticks an item: your own copy of a personal item, or a shared item you're bringing (ticking an unclaimed one claims it).",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/checklist/{itemId}/claim": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "itemId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistClaimRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistClaimRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ChecklistClaimRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "\"I'll bring it\" on a shared item (`claim: true`), or taking it back. The owner can release anyone's claim.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/complete": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Marks the trip completed. It becomes read-only.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/currency": {
+      "put": {
+        "description": "Trips start in EUR. The currency can only change while no expenses or payments are logged (409 `Trip.CurrencyLocked`).",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripCurrencyRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripCurrencyRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripCurrencyRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Sets the trip currency (ISO 4217, e.g. `CHF`) that expenses are converted to. Owner only.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/dates": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDatesRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDatesRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDatesRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Changes the dates. Existing day plans are kept by day number; days past the new end are dropped.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/days/{day}": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDayRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDayRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripDayRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Sets a day's notes and overnight stop.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/days/{day}/trails/{trailId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "trailId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Removes a trail from a day.",
+        "tags": [
+          "Trips"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "trailId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Adds a trail (from the Trails service) to a day.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/expenses": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripExpensesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Expenses (newest date first), payments, everyone's balance, settle-up suggestions and the participants.",
+        "tags": [
+          "TripExpenses"
+        ]
+      },
+      "post": {
+        "description": "Equal splits give leftover cents one each to participants in user-id order. Custom amounts must add up to\n`amount` (`Trip.SplitMismatch`). `rate` is required when `currency` isn't the trip currency.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ExpenseRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ExpenseRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ExpenseRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.ExpenseResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Logs an expense, split equally among `participants` or by `customShares` (in the expense currency).",
+        "tags": [
+          "TripExpenses"
+        ]
+      }
+    },
+    "/api/trips/{id}/expenses/{expenseId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "expenseId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Deletes an expense. Whoever added it, whoever paid it, or the trip owner.",
+        "tags": [
+          "TripExpenses"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "expenseId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ExpenseRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ExpenseRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.ExpenseRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.ExpenseResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Replaces an expense. Whoever added it, whoever paid it, or the trip owner.",
+        "tags": [
+          "TripExpenses"
+        ]
+      }
+    },
+    "/api/trips/{id}/gear-suggestions": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearSuggestionsRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearSuggestionsRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.GearSuggestionsRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Domain.Gear.GearSuggestion"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Packing suggestions for this trip, each with the reason (\"3 nights in huts\", \"Up to 2,900 m\"). Items already on\nthe checklist are left out. Send what the app knows about the planned route; anything missing is guessed\nfrom the trip's days.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/group": {
+      "put": {
+        "description": "Making it private, or moving it to another group, drops other people's claims and ticks.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripGroupRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripGroupRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripGroupRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Shares the trip with one of your groups, or makes it private again with `groupId: null`. Owner only.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    },
+    "/api/trips/{id}/payments": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.PaymentRequest"
+                  }
+                ],
+                "description": "From paid To this amount in the trip currency."
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.PaymentRequest"
+                  }
+                ],
+                "description": "From paid To this amount in the trip currency."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.PaymentRequest"
+                  }
+                ],
+                "description": "From paid To this amount in the trip currency."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.PaymentResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Records that `from` paid `to` an amount in the trip currency (\"Mark paid\"). It updates both balances.",
+        "tags": [
+          "TripExpenses"
+        ]
+      }
+    },
+    "/api/trips/{id}/payments/{paymentId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "paymentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Deletes a payment. Whoever recorded it, the two people in it, or the trip owner.",
+        "tags": [
+          "TripExpenses"
+        ]
+      }
+    },
+    "/api/trips/{id}/route": {
+      "put": {
+        "description": "The route's day N is shown with the trip's day N. To let a group see it, share the route with the same group.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripRouteRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripRouteRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trips.Application.Requests.TripRouteRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trips.Application.Responses.TripResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Attaches a planned route (from the Routes service) to the trip, or detaches it with `routeId: null`. Owner only.",
+        "tags": [
+          "Trips"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "GearLists"
+    },
+    {
+      "name": "TripExpenses"
+    },
+    {
+      "name": "Trips"
+    }
+  ]
+}

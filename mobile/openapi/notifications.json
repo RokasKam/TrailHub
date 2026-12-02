@@ -1,0 +1,592 @@
+{
+  "components": {
+    "schemas": {
+      "Microsoft.AspNetCore.Mvc.ProblemDetails": {
+        "additionalProperties": {},
+        "properties": {
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instance": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Notifications.Application.Responses.NotificationResponse>": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Notifications.Application.Responses.NotificationResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageSize": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Notifications.Application.Requests.PreferencesRequest": {
+        "additionalProperties": false,
+        "description": "Push on/off per category.",
+        "properties": {
+          "group": {
+            "type": "boolean"
+          },
+          "likesComments": {
+            "type": "boolean"
+          },
+          "trips": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "group",
+          "likesComments",
+          "trips"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Notifications.Application.Requests.RegisterDeviceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "platform": {
+            "description": "`ios` or `android`.",
+            "nullable": true,
+            "type": "string"
+          },
+          "token": {
+            "description": "The Expo push token, e.g. `ExponentPushToken[…]`.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "token"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Notifications.Application.Responses.NotificationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Notifications.Domain.Notifications.NotificationCategory"
+              }
+            ],
+            "description": "What a notification is about. Each category has its own push on/off switch; the inbox always records."
+          },
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Notifications.Domain.Notifications.NotificationKind"
+              }
+            ]
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "targetUrl": {
+            "description": "The app path to open, e.g. `/feed/{id}`, `/groups/{id}`, `/trips/{id}/expenses`.",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body",
+          "category",
+          "createdAtUtc",
+          "id",
+          "kind",
+          "read",
+          "targetUrl",
+          "title",
+          "updatedAtUtc"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Notifications.Application.Responses.PreferencesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "group": {
+            "type": "boolean"
+          },
+          "likesComments": {
+            "type": "boolean"
+          },
+          "trips": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "group",
+          "likesComments",
+          "trips"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Notifications.Application.Responses.UnreadCountResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Notifications.Domain.Notifications.NotificationCategory": {
+        "description": "What a notification is about. Each category has its own push on/off switch; the inbox always records.",
+        "enum": [
+          "LikesComments",
+          "Group",
+          "Trips"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Notifications.Domain.Notifications.NotificationKind": {
+        "enum": [
+          "HikeLiked",
+          "HikeCommented",
+          "HikeShared",
+          "GroupHikeScheduled",
+          "GroupMemberJoined",
+          "TripExpenseAdded",
+          "TripPaymentRecorded",
+          "TripGearUnclaimed"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "description": "Auth0 access token (audience = the TrailHub API identifier).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "TrailHub Notifications API",
+    "version": "v1"
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/api/notifications": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Notifications.Application.Responses.NotificationResponse>"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "The caller's notifications, most recently updated first.",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications/devices": {
+      "put": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Notifications.Application.Requests.RegisterDeviceRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Notifications.Application.Requests.RegisterDeviceRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Notifications.Application.Requests.RegisterDeviceRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Registers (or refreshes) a device for the caller. A token registered by someone else moves to the caller.",
+        "tags": [
+          "PushDevices"
+        ]
+      }
+    },
+    "/api/notifications/devices/{token}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Stops pushes to a device (on sign-out). Unknown tokens are ignored.",
+        "tags": [
+          "PushDevices"
+        ]
+      }
+    },
+    "/api/notifications/preferences": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Notifications.Application.Responses.PreferencesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "tags": [
+          "NotificationPreferences"
+        ]
+      },
+      "put": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Notifications.Application.Requests.PreferencesRequest"
+                  }
+                ],
+                "description": "Push on/off per category."
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Notifications.Application.Requests.PreferencesRequest"
+                  }
+                ],
+                "description": "Push on/off per category."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Notifications.Application.Requests.PreferencesRequest"
+                  }
+                ],
+                "description": "Push on/off per category."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Notifications.Application.Responses.PreferencesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "tags": [
+          "NotificationPreferences"
+        ]
+      }
+    },
+    "/api/notifications/read-all": {
+      "post": {
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Marks every notification read.",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications/unread-count": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Notifications.Application.Responses.UnreadCountResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "How many notifications are unread (the badge).",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications/{id}/read": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Marks one notification read.",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "NotificationPreferences"
+    },
+    {
+      "name": "Notifications"
+    },
+    {
+      "name": "PushDevices"
+    }
+  ]
+}

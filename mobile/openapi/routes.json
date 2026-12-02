@@ -1,0 +1,1767 @@
+{
+  "components": {
+    "schemas": {
+      "Microsoft.AspNetCore.Mvc.ProblemDetails": {
+        "additionalProperties": {},
+        "properties": {
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instance": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Domain.Geo.ElevationSample": {
+        "additionalProperties": false,
+        "properties": {
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationMeters": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "distanceMeters",
+          "elevationMeters"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Models.Place": {
+        "additionalProperties": false,
+        "description": "A place found by name or by location: a town, peak, hut and the like.",
+        "properties": {
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude",
+          "name",
+          "region"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Models.Poi": {
+        "additionalProperties": false,
+        "description": "A point of interest from the map data (water, campsite, hut, shelter, hotel or viewpoint).",
+        "properties": {
+          "elevation": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.PoiKind"
+              }
+            ]
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "elevation",
+          "id",
+          "kind",
+          "latitude",
+          "longitude",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Requests.AlternativesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointRequest"
+              }
+            ]
+          },
+          "to": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointRequest"
+              }
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Requests.PlanItineraryRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "accommodation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.Accommodation"
+              }
+            ]
+          },
+          "days": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "difficulty": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.PlanDifficulty"
+              }
+            ]
+          },
+          "finish": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointRequest"
+              }
+            ]
+          },
+          "maxDailyDistanceKm": {
+            "description": "Upper limit for a day's walk; null for no limit beyond what the difficulty suggests.",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "start": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointRequest"
+              }
+            ]
+          },
+          "via": {
+            "description": "Optional places to pass through, in order.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointRequest"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "accommodation",
+          "days",
+          "difficulty",
+          "finish",
+          "maxDailyDistanceKm",
+          "start",
+          "via"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Requests.PoisAlongRequest": {
+        "additionalProperties": false,
+        "description": "Points of interest along a line, e.g. the route being edited. The line is thinned out before querying.",
+        "properties": {
+          "corridorMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "kinds": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.PoiKind"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "line": {
+            "items": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "corridorMeters",
+          "kinds",
+          "line"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Requests.PublishRouteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "difficulty": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.PlanDifficulty"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "difficulty",
+          "name",
+          "region"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Requests.SaveRouteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "waypoints": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointRequest"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "description",
+          "name",
+          "waypoints"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Requests.WaypointRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "isOvernight": {
+            "type": "boolean"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.PoiKind"
+              }
+            ],
+            "nullable": true
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "isOvernight",
+          "kind",
+          "latitude",
+          "longitude",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Requests.WaypointsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "waypoints": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointRequest"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "waypoints"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Responses.RouteDayResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "overnight": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.RouteWaypoint"
+              }
+            ],
+            "description": "Where the day ends; null on the last day.",
+            "nullable": true
+          },
+          "startDistanceMeters": {
+            "description": "Where along the route the day starts, for marking days on the elevation chart.",
+            "format": "double",
+            "type": "number"
+          },
+          "stats": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.TrackStats"
+              }
+            ],
+            "description": "Distance, climbing and walking time for part of a track."
+          }
+        },
+        "required": [
+          "day",
+          "overnight",
+          "startDistanceMeters",
+          "stats"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Responses.RouteGroupResponse": {
+        "additionalProperties": false,
+        "description": "A group the route is shared with.",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Responses.RouteNameResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Responses.RouteResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteDayResponse"
+            },
+            "type": "array"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "elevationProfile": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Domain.Geo.ElevationSample"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Null for a preview that hasn't been saved.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "isOwner": {
+            "description": "Whether the viewer can edit, share and publish it; group members can only view, follow and copy.",
+            "type": "boolean"
+          },
+          "name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "The routed line as `[latitude, longitude, elevation]` triples (elevation may be null).",
+            "items": {
+              "items": {
+                "format": "double",
+                "nullable": true,
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "publishedAtUtc": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "sharedWith": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteGroupResponse"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "snapped": {
+            "description": "False when the line is straight between waypoints because no hiking path was found or routing is off.",
+            "type": "boolean"
+          },
+          "stats": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.TrackStats"
+              }
+            ],
+            "description": "Distance, climbing and walking time for part of a track."
+          },
+          "updatedAtUtc": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "waypoints": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.RouteWaypoint"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "days",
+          "description",
+          "elevationProfile",
+          "id",
+          "isOwner",
+          "name",
+          "path",
+          "publishedAtUtc",
+          "sharedWith",
+          "snapped",
+          "stats",
+          "updatedAtUtc",
+          "warnings",
+          "waypoints"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Application.Responses.RouteSummaryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "ascentMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "dayCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "durationMinutes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "isOwner": {
+            "description": "False for routes other people shared with one of your groups.",
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "snapped": {
+            "type": "boolean"
+          },
+          "startLatitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "startLongitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "updatedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ascentMeters",
+          "dayCount",
+          "distanceMeters",
+          "durationMinutes",
+          "id",
+          "isOwner",
+          "name",
+          "ownerId",
+          "published",
+          "snapped",
+          "startLatitude",
+          "startLongitude",
+          "updatedAtUtc"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Domain.Routes.Accommodation": {
+        "enum": [
+          "Tent",
+          "Hut",
+          "Hotel"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Routes.Domain.Routes.PlanDifficulty": {
+        "enum": [
+          "Easy",
+          "Moderate",
+          "Hard",
+          "Expert"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Routes.Domain.Routes.PoiKind": {
+        "enum": [
+          "WaterSource",
+          "Campsite",
+          "MountainHut",
+          "Shelter",
+          "Hotel",
+          "Viewpoint"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Routes.Domain.Routes.RouteWaypoint": {
+        "additionalProperties": false,
+        "description": "A point the user placed. Overnight waypoints end a day, which is how a route becomes multi-day.",
+        "properties": {
+          "isOvernight": {
+            "type": "boolean"
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Routes.Domain.Routes.PoiKind"
+              }
+            ],
+            "description": "What the stop is, when it came from the map (e.g. the hut the planner chose).",
+            "nullable": true
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "isOvernight",
+          "kind",
+          "latitude",
+          "longitude",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Routes.Domain.Routes.TrackStats": {
+        "additionalProperties": false,
+        "description": "Distance, climbing and walking time for part of a track.",
+        "properties": {
+          "ascentMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "descentMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "durationMinutes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "maxElevationMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "maxSacScale": {
+            "description": "Hardest trail grade on it: 1 = T1 hiking … 6 = T6 difficult alpine; 0 = unknown.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "minElevationMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "ascentMeters",
+          "descentMeters",
+          "distanceMeters",
+          "durationMinutes",
+          "maxElevationMeters",
+          "maxSacScale",
+          "minElevationMeters"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "description": "Auth0 access token (audience = the TrailHub API identifier).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "TrailHub Routes API",
+    "version": "v1"
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/api/routes": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteSummaryResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "The caller's saved routes and routes shared with their groups (`isOwner: false`), most recently changed first.",
+        "tags": [
+          "Routes"
+        ]
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.SaveRouteRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.SaveRouteRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.SaveRouteRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Saves a new route. The waypoints are routed again, so what's saved matches what was previewed.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/alternatives": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.AlternativesRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.AlternativesRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.AlternativesRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Up to three different routes between two points, best first.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/places": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lat",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Models.Place"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Searches places by name (towns, peaks, huts), ranked by distance from `lat`/`lon` when given.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/plan": {
+      "post": {
+        "description": "Returns an unsaved route whose overnight waypoints are the stops. Save it with `POST /api/routes`.",
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PlanItineraryRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PlanItineraryRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PlanItineraryRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Plans a multi-day hike: routes start → finish, then picks a place to sleep each night (campsite, hut or hotel,\nas preferred) so the days are about equally long for the chosen difficulty and under the daily maximum.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/pois": {
+      "post": {
+        "description": "Send the route's path as `[latitude, longitude]` pairs; it's thinned out server-side.",
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PoisAlongRequest"
+                  }
+                ],
+                "description": "Points of interest along a line, e.g. the route being edited. The line is thinned out before querying."
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PoisAlongRequest"
+                  }
+                ],
+                "description": "Points of interest along a line, e.g. the route being edited. The line is thinned out before querying."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PoisAlongRequest"
+                  }
+                ],
+                "description": "Points of interest along a line, e.g. the route being edited. The line is thinned out before querying."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Models.Poi"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Water, campsites, huts, shelters, hotels and viewpoints within `corridorMeters` (default 500, max 2000) of a line.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/preview": {
+      "post": {
+        "description": "Mark a waypoint `isOvernight` to end a day there; `days` then has one entry per day.",
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointsRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointsRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointsRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Routes waypoints without saving: what the editor shows while you place points.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/suggest-name": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointsRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointsRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.WaypointsRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteNameResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Suggests a name for a route from its start and finish (huts, villages or towns).",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Deletes a route.",
+        "tags": [
+          "Routes"
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "A saved route with its line, stats, elevation profile and days.",
+        "tags": [
+          "Routes"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.SaveRouteRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.SaveRouteRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.SaveRouteRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Replaces a route's name, description and waypoints.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/{id}/copy": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Copies a route you can see (e.g. one shared with your group) into your own routes.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/{id}/gpx": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pois",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "The route as GPX: the track (one segment per day), every waypoint with overnight stops marked, and with\n`pois=true` the water, huts, campsites and viewpoints along it.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/{id}/groups/{groupId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "groupId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Stops sharing the route with a group.",
+        "tags": [
+          "Routes"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "groupId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Shares the route with one of your groups. Members can see, follow, export and copy it.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/{id}/publish": {
+      "post": {
+        "description": "The trail appears in Discover a moment later: the Trails service creates it from an event.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PublishRouteRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PublishRouteRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Routes.Application.Requests.PublishRouteRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Publishes the route to Discover as a public trail with the same id (or updates it when published again).\nNeeds a route that follows paths and is at least 1 km long. Author only.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    },
+    "/api/routes/{id}/unpublish": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Routes.Application.Responses.RouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Takes the route's trail out of Discover. Its reviews and photos are kept for when it's published again.",
+        "tags": [
+          "Routes"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Routes"
+    }
+  ]
+}

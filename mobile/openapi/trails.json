@@ -1,0 +1,2894 @@
+{
+  "components": {
+    "schemas": {
+      "Microsoft.AspNetCore.Mvc.ProblemDetails": {
+        "additionalProperties": {},
+        "properties": {
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instance": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Trails.Application.Responses.ReviewResponse>": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.ReviewResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageSize": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Trails.Application.Responses.TrailSummaryResponse>": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.TrailSummaryResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageSize": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Domain.Geo.ElevationSample": {
+        "additionalProperties": false,
+        "properties": {
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationMeters": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "distanceMeters",
+          "elevationMeters"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Domain.Geo.GeoBounds": {
+        "additionalProperties": false,
+        "properties": {
+          "maxLatitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxLongitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "minLatitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "minLongitude": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "maxLatitude",
+          "maxLongitude",
+          "minLatitude",
+          "minLongitude"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.AddPhotoRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "caption": {
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "caption",
+          "url"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.AddPointOfInterestRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "elevation": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.PointOfInterestType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "description",
+          "elevation",
+          "latitude",
+          "longitude",
+          "name",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.ConditionReportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Community.TrailCondition"
+              }
+            ]
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "condition",
+          "note"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.ModerateContentRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Community.ModerationAction"
+              }
+            ],
+            "description": "Restore, Hide or Delete."
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.ModerateTrailRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "hidden": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hidden"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.ReportContentRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "description": "Optional, at most 1000 characters.",
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Community.ContentReportReason"
+              }
+            ],
+            "description": "Inappropriate, Spam, Harassment or Other."
+          }
+        },
+        "required": [
+          "details",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.ReportTrailRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Community.ReportReason"
+              }
+            ]
+          }
+        },
+        "required": [
+          "details",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.ReviewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "comment": {
+            "description": "Optional, up to 4000 characters.",
+            "nullable": true,
+            "type": "string"
+          },
+          "rating": {
+            "description": "1–5 stars.",
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "comment",
+          "rating"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Requests.TrailSort": {
+        "enum": [
+          "Relevance",
+          "Distance",
+          "Rating",
+          "Newest",
+          "Length"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trails.Application.Requests.UpdateTrailRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "difficulty": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.Difficulty"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "difficulty",
+          "name",
+          "region"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.ConditionReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Community.TrailCondition"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reportedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "condition",
+          "id",
+          "note",
+          "reportedAtUtc",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.CreatedTrailResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.LocationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.ModerationItemResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "createdBy": {
+            "type": "string"
+          },
+          "hiddenBy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.HiddenBy"
+              }
+            ],
+            "description": "Null while the trail is still in Discover.",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "openReports": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "region": {
+            "type": "string"
+          },
+          "reports": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.ModerationReportResponse"
+            },
+            "type": "array"
+          },
+          "trailId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdBy",
+          "hiddenBy",
+          "name",
+          "openReports",
+          "region",
+          "reports",
+          "trailId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.ModerationReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "details": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Community.ReportReason"
+              }
+            ]
+          }
+        },
+        "required": [
+          "createdAtUtc",
+          "details",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.PhotoModerationItemResponse": {
+        "additionalProperties": false,
+        "description": "A trail photo with open reports, or hidden, in the moderators' queue.",
+        "properties": {
+          "caption": {
+            "nullable": true,
+            "type": "string"
+          },
+          "hiddenBy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.HiddenBy"
+              }
+            ],
+            "description": "Null while the photo is still shown.",
+            "nullable": true
+          },
+          "openReports": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "photoId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reports": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.PhotoReportResponse"
+            },
+            "type": "array"
+          },
+          "trailId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "trailName": {
+            "type": "string"
+          },
+          "uploadedBy": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "caption",
+          "hiddenBy",
+          "openReports",
+          "photoId",
+          "reports",
+          "trailId",
+          "trailName",
+          "uploadedBy",
+          "url"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.PhotoReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "details": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Community.ContentReportReason"
+              }
+            ],
+            "description": "Why someone reported a photo."
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAtUtc",
+          "details",
+          "reason",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.PointOfInterestResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "elevation": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.PointOfInterestType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "description",
+          "elevation",
+          "id",
+          "latitude",
+          "longitude",
+          "name",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.ReviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "comment": {
+            "nullable": true,
+            "type": "string"
+          },
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "rating": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "updatedAtUtc": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "comment",
+          "createdAtUtc",
+          "id",
+          "rating",
+          "updatedAtUtc",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.RoutePointResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "elevation": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "elevation",
+          "latitude",
+          "longitude"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.TrailDetailsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "averageRating": {
+            "format": "double",
+            "type": "number"
+          },
+          "bounds": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Domain.Geo.GeoBounds"
+              }
+            ]
+          },
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "difficulty": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.Difficulty"
+              }
+            ]
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationLossMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "estimatedDurationMinutes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "hiddenBy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.HiddenBy"
+              }
+            ],
+            "nullable": true
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "isFavorite": {
+            "type": "boolean"
+          },
+          "isLoop": {
+            "type": "boolean"
+          },
+          "latestCondition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.ConditionReportResponse"
+              }
+            ],
+            "nullable": true
+          },
+          "maxElevationMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.TrailPhotoResponse"
+            },
+            "type": "array"
+          },
+          "pointsOfInterest": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.PointOfInterestResponse"
+            },
+            "type": "array"
+          },
+          "region": {
+            "type": "string"
+          },
+          "reviewCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "start": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.LocationResponse"
+              }
+            ]
+          },
+          "viewerIsModerator": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "averageRating",
+          "bounds",
+          "createdAtUtc",
+          "createdBy",
+          "description",
+          "difficulty",
+          "distanceMeters",
+          "elevationGainMeters",
+          "elevationLossMeters",
+          "estimatedDurationMinutes",
+          "hiddenBy",
+          "id",
+          "isFavorite",
+          "isLoop",
+          "latestCondition",
+          "maxElevationMeters",
+          "name",
+          "photos",
+          "pointsOfInterest",
+          "region",
+          "reviewCount",
+          "start",
+          "viewerIsModerator"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.TrailPhotoResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "canDelete": {
+            "description": "Whether the caller may delete it (they added it, wrote the trail, or moderate).",
+            "type": "boolean"
+          },
+          "caption": {
+            "description": "Optional caption.",
+            "nullable": true,
+            "type": "string"
+          },
+          "hidden": {
+            "description": "Hidden after reports or by a moderator (only its uploader and moderators still see it).",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Photo id.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "uploadedAtUtc": {
+            "description": "When it was added.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "uploadedBy": {
+            "description": "Who added it.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Where to load the photo from.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "canDelete",
+          "caption",
+          "hidden",
+          "id",
+          "uploadedAtUtc",
+          "uploadedBy",
+          "url"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.TrailRouteResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.RoutePointResponse"
+            },
+            "type": "array"
+          },
+          "totalPoints": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "trailId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "points",
+          "totalPoints",
+          "trailId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Application.Responses.TrailSummaryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "averageRating": {
+            "format": "double",
+            "type": "number"
+          },
+          "difficulty": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.Difficulty"
+              }
+            ]
+          },
+          "distanceFromSearchPointMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "estimatedDurationMinutes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "isLoop": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "reviewCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "start": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.LocationResponse"
+              }
+            ]
+          }
+        },
+        "required": [
+          "averageRating",
+          "difficulty",
+          "distanceFromSearchPointMeters",
+          "distanceMeters",
+          "elevationGainMeters",
+          "estimatedDurationMinutes",
+          "id",
+          "isLoop",
+          "name",
+          "region",
+          "reviewCount",
+          "start"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Trails.Domain.Community.ContentReportReason": {
+        "description": "Why someone reported a photo.",
+        "enum": [
+          "Inappropriate",
+          "Spam",
+          "Harassment",
+          "Other"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trails.Domain.Community.ModerationAction": {
+        "description": "A moderator's decision on reported content. Each one resolves the content's open reports.",
+        "enum": [
+          "Restore",
+          "Hide",
+          "Delete"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trails.Domain.Community.ReportReason": {
+        "enum": [
+          "Inaccurate",
+          "Dangerous",
+          "Inappropriate",
+          "Spam",
+          "Other"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trails.Domain.Community.TrailCondition": {
+        "enum": [
+          "Good",
+          "Muddy",
+          "Snow",
+          "Ice",
+          "Flooded",
+          "Overgrown",
+          "Blocked",
+          "Closed"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trails.Domain.Trails.Difficulty": {
+        "enum": [
+          "Easy",
+          "Moderate",
+          "Hard",
+          "Expert"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trails.Domain.Trails.HiddenBy": {
+        "description": "Who took a trail out of Discover; only the same kind of decision brings it back automatically.",
+        "enum": [
+          "Author",
+          "Reports",
+          "Moderator"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Trails.Domain.Trails.PointOfInterestType": {
+        "enum": [
+          "WaterSource",
+          "Shelter",
+          "Campsite",
+          "Viewpoint",
+          "Other"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "description": "Auth0 access token (audience = the TrailHub API identifier).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "TrailHub Trails API",
+    "version": "v1"
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/api/trails": {
+      "get": {
+        "description": "`lat`/`lon` (+ `radiusKm`, default 50) finds trails starting nearby and enables distance sorting.\n            `minLat`/`minLon`/`maxLat`/`maxLon` returns trails crossing the visible map area.",
+        "parameters": [
+          {
+            "description": "Text matched against trail name and region.",
+            "in": "query",
+            "name": "Q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "Lat",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "Lon",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Search radius around `lat`/`lon`, in km (default 50, max 500).",
+            "in": "query",
+            "name": "RadiusKm",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MinLat",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MinLon",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MaxLat",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MaxLon",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MinDistanceKm",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MaxDistanceKm",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Repeat to allow several, e.g. `difficulty=Easy&difficulty=Moderate`.",
+            "in": "query",
+            "name": "Difficulty",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.Difficulty"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MinElevationGain",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MaxElevationGain",
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MinDurationMinutes",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "MaxDurationMinutes",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "Sort",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.TrailSort"
+                }
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "Page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "1–100, default 20.",
+            "in": "query",
+            "name": "PageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Trails.Application.Responses.TrailSummaryResponse>"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Searches trails. All filters are optional and combined.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/favorites": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.TrailSummaryResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "The caller's favorite trails, most recently saved first.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/import": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "encoding": {
+                "Description": {
+                  "style": "form"
+                },
+                "Difficulty": {
+                  "style": "form"
+                },
+                "File": {
+                  "style": "form"
+                },
+                "Name": {
+                  "style": "form"
+                },
+                "Region": {
+                  "style": "form"
+                }
+              },
+              "schema": {
+                "properties": {
+                  "Description": {
+                    "type": "string"
+                  },
+                  "Difficulty": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/TrailHub.Trails.Domain.Trails.Difficulty"
+                      }
+                    ]
+                  },
+                  "File": {
+                    "description": "A .gpx file (GPX 1.0 or 1.1; tracks or routes).",
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "Name": {
+                    "description": "Defaults to the name in the GPX file.",
+                    "type": "string"
+                  },
+                  "Region": {
+                    "description": "Human-readable location, e.g. \"High Tatras, Slovakia\".",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "Difficulty",
+                  "File",
+                  "Region"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.CreatedTrailResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Creates a trail from a GPX file. Waypoints become points of interest.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/moderation": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.ModerationItemResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Moderators: trails with open reports, and trails hidden by reports or moderators.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/moderation/photos": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.PhotoModerationItemResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Moderators: trail photos with open reports, and hidden photos, most reported first.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.TrailDetailsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Trail details including points of interest, photos and the latest condition report.",
+        "tags": [
+          "Trails"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.UpdateTrailRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.UpdateTrailRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.UpdateTrailRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Updates name, description, region and difficulty. Only the trail's creator can do this.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/conditions": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.ConditionReportResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Recent condition reports (mud, snow, closures…), newest first.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ConditionReportRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ConditionReportRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ConditionReportRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.ConditionReportResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Reports current conditions on a trail.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/elevation-profile": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Trail id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of samples, 2–2000 (default 200).",
+            "in": "query",
+            "name": "samples",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Domain.Geo.ElevationSample"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Distance-vs-elevation samples for an elevation chart.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/favorite": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Removes a trail from favorites. Idempotent.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Saves a trail to favorites. Idempotent.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/gpx": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Downloads the trail as a GPX 1.1 file (track + points of interest as waypoints).",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/moderation": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ModerateTrailRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ModerateTrailRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ModerateTrailRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Moderators: hide a trail from Discover (`hidden: true`) or restore it. Resolves its open reports.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/photos": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.AddPhotoRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.AddPhotoRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.AddPhotoRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Attaches a photo hosted elsewhere, by its https URL.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/photos/upload": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "encoding": {
+                "Caption": {
+                  "style": "form"
+                },
+                "File": {
+                  "style": "form"
+                }
+              },
+              "schema": {
+                "properties": {
+                  "Caption": {
+                    "type": "string"
+                  },
+                  "File": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "File"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.TrailPhotoResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Uploads a photo (JPEG, PNG, WebP or HEIC, up to 10 MB). Any signed-in hiker can add one.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/photos/{photoId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Removes a photo (and its stored file). Allowed for its uploader, the trail's author and moderators.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/photos/{photoId}/moderation": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Moderators: restore, hide or delete a trail photo. Resolves its open reports.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/photos/{photoId}/report": {
+      "post": {
+        "description": "After 3 people report a photo it's hidden until a moderator reviews it.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Reports a trail photo as inappropriate, spam or harassment. Reporting again updates your report.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/points-of-interest": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.AddPointOfInterestRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.AddPointOfInterestRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.AddPointOfInterestRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.PointOfInterestResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Adds a point of interest (water source, shelter, campsite, viewpoint…). Any signed-in hiker can add one.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/points-of-interest/{poiId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "poiId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Removes a point of interest. Only the trail's creator can do this.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    },
+    "/api/trails/{id}/report": {
+      "post": {
+        "description": "After 3 people report a trail it's taken out of Discover until a moderator reviews it.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReportTrailRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReportTrailRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReportTrailRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Reports a trail as inaccurate, dangerous, inappropriate or spam. Reporting again updates your report.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/reviews": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Trails.Application.Responses.ReviewResponse>"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Reviews for a trail, newest first.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/reviews/mine": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReviewRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReviewRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Trails.Application.Requests.ReviewRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.ReviewResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Creates or updates the caller's review (one per user per trail) and refreshes the trail's rating.",
+        "tags": [
+          "TrailCommunity"
+        ]
+      }
+    },
+    "/api/trails/{id}/route": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Trail id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Downsample to at most this many points (keeps both ends). Full resolution when omitted.",
+            "in": "query",
+            "name": "maxPoints",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Trails.Application.Responses.TrailRouteResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Route points for drawing the trail on a map.",
+        "tags": [
+          "Trails"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "TrailCommunity"
+    },
+    {
+      "name": "Trails"
+    }
+  ]
+}

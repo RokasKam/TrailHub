@@ -1,0 +1,74 @@
+# Weekly update pull requests. CI runs on each one, so a bump that breaks the build or the end-to-end tests shows up
+# there before it is merged.
+version: 2
+updates:
+  # Mobile app. Expo SDK packages, React and React Native must stay on the versions the SDK expects, so they are
+  # upgraded together with `npx expo install expo@<version> --fix` (and checked with `npx expo-doctor`), not here.
+  - package-ecosystem: npm
+    directory: /mobile
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: expo
+      - dependency-name: expo-*
+      - dependency-name: '@expo/*'
+      - dependency-name: eslint-config-expo
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: '@types/react'
+      - dependency-name: react-native
+      - dependency-name: react-native-gesture-handler
+      - dependency-name: react-native-reanimated
+      - dependency-name: react-native-safe-area-context
+      - dependency-name: react-native-screens
+      - dependency-name: react-native-svg
+      - dependency-name: react-native-web
+      - dependency-name: react-native-worklets
+      - dependency-name: '@react-native-async-storage/async-storage'
+      - dependency-name: '@react-native-community/*'
+    groups:
+      tanstack-query:
+        patterns: ['@tanstack/*']
+      dev-tools:
+        dependency-type: development
+        update-types: [minor, patch]
+
+  # Backend (versions live in backend/Directory.Packages.props).
+  - package-ecosystem: nuget
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # A package goes to the first group that matches it.
+    groups:
+      tests:
+        patterns: ['xunit*', 'Microsoft.NET.Test.Sdk']
+      aspnetcore-and-ef:
+        patterns: ['Microsoft.*', 'Npgsql*']
+      masstransit:
+        patterns: ['MassTransit*']
+      swashbuckle:
+        patterns: ['Swashbuckle*']
+
+  # Base images for the services and Postgres.
+  - package-ecosystem: docker
+    directories: [/backend, /backend/infra/postgres]
+    schedule:
+      interval: weekly
+      day: monday
+    ignore:
+      # Major versions (a new .NET or Postgres release) are a planned upgrade, not a weekly bump.
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']

@@ -31,7 +31,7 @@ jobs:
       - run: dotnet test TrailHub.slnx --no-build -c Release --logger "console;verbosity=normal"
 
   mobile:
-    name: Mobile type-check and lint
+    name: Mobile type-check, lint and tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -46,8 +46,11 @@ jobs:
       - run: npm ci
       # Expo writes this on `expo start`; it's gitignored, so create it for the type-check.
       - run: echo '/// <reference types="expo/types" />' > expo-env.d.ts
+      - name: API types match the saved OpenAPI documents
+        run: node scripts/api-types.mjs --check
       - run: npx tsc --noEmit
       - run: npx eslint src --max-warnings 0
+      - run: npm test -- --ci
 
   e2e:
     name: End-to-end (Docker stack)
@@ -93,6 +96,10 @@ jobs:
             sleep 2
           done
           docker compose ps; docker compose logs --tail 50; exit 1
+      - name: Saved OpenAPI documents match the services
+        # If this fails, run `npm run api-types -- --fetch http://localhost:8080` in mobile/ against the current
+        # backend, fix any type errors the app then has, and commit the result.
+        run: node mobile/scripts/api-types.mjs --check --fetch http://localhost:8080
       - name: Smoke test
         working-directory: backend
         run: ./scripts/smoke-test.sh

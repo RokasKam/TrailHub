@@ -1,0 +1,467 @@
+{
+  "components": {
+    "schemas": {
+      "Microsoft.AspNetCore.Mvc.ProblemDetails": {
+        "additionalProperties": {},
+        "properties": {
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instance": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Profile.Application.Requests.UpdateProfileRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "bio": {
+            "nullable": true,
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "homeRegion": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "avatarUrl",
+          "bio",
+          "displayName",
+          "homeRegion"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Profile.Application.Responses.AchievementResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "unlocked": {
+            "type": "boolean"
+          },
+          "unlockedAtUtc": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "description",
+          "title",
+          "unlocked",
+          "unlockedAtUtc"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Profile.Application.Responses.ProfileResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "achievementCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "avatarUrl": {
+            "nullable": true,
+            "type": "string"
+          },
+          "bio": {
+            "nullable": true,
+            "type": "string"
+          },
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "homeRegion": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "nameConfirmed": {
+            "description": "False until the person chooses or keeps their name; the app then asks once what to call them.",
+            "type": "boolean"
+          },
+          "preferences": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Profile.Domain.Profiles.ProfilePreferences"
+              }
+            ]
+          },
+          "totals": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Profile.Domain.Profiles.HikingTotals"
+              }
+            ]
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "achievementCount",
+          "avatarUrl",
+          "bio",
+          "createdAtUtc",
+          "displayName",
+          "email",
+          "homeRegion",
+          "id",
+          "nameConfirmed",
+          "preferences",
+          "totals",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Profile.Domain.Profiles.HikingTotals": {
+        "additionalProperties": false,
+        "properties": {
+          "biggestClimbMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "completedHikes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "longestHikeMeters": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "biggestClimbMeters",
+          "completedHikes",
+          "distanceMeters",
+          "elevationGainMeters",
+          "longestHikeMeters"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Profile.Domain.Profiles.MapStyle": {
+        "enum": [
+          "Outdoors",
+          "Satellite",
+          "Terrain"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Profile.Domain.Profiles.ProfilePreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "mapStyle": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Profile.Domain.Profiles.MapStyle"
+              }
+            ]
+          },
+          "notificationsEnabled": {
+            "type": "boolean"
+          },
+          "shareLocationWithGroups": {
+            "type": "boolean"
+          },
+          "units": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Profile.Domain.Profiles.UnitSystem"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mapStyle",
+          "notificationsEnabled",
+          "shareLocationWithGroups",
+          "units"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Profile.Domain.Profiles.UnitSystem": {
+        "enum": [
+          "Metric",
+          "Imperial"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "description": "Auth0 access token (audience = the TrailHub API identifier).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "TrailHub Profile API",
+    "version": "v1"
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/api/profiles/me": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Profile.Application.Responses.ProfileResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "The caller's profile. Created automatically on first call after sign-up.",
+        "tags": [
+          "Profile"
+        ]
+      },
+      "put": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Profile.Application.Requests.UpdateProfileRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Profile.Application.Requests.UpdateProfileRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Profile.Application.Requests.UpdateProfileRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Profile.Application.Responses.ProfileResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Updates display name, bio, home region and avatar URL.",
+        "tags": [
+          "Profile"
+        ]
+      }
+    },
+    "/api/profiles/me/achievements": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Profile.Application.Responses.AchievementResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Every achievement, with whether and when the caller unlocked it.",
+        "tags": [
+          "Profile"
+        ]
+      }
+    },
+    "/api/profiles/me/preferences": {
+      "put": {
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Profile.Domain.Profiles.ProfilePreferences"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Profile.Domain.Profiles.ProfilePreferences"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Profile.Domain.Profiles.ProfilePreferences"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Profile.Application.Responses.ProfileResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Replaces preferences (units, map style, location sharing, notifications).",
+        "tags": [
+          "Profile"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Profile"
+    }
+  ]
+}

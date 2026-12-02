@@ -1,0 +1,2849 @@
+{
+  "components": {
+    "schemas": {
+      "Microsoft.AspNetCore.Mvc.ProblemDetails": {
+        "additionalProperties": {},
+        "properties": {
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "instance": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "format": "int32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "instance",
+          "status",
+          "title",
+          "type"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Dtos.TrackPointDto": {
+        "additionalProperties": false,
+        "description": "A GPS fix, sent when recording and returned with a hike's track.",
+        "properties": {
+          "elevation": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "timestampUtc": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "elevation",
+          "latitude",
+          "longitude",
+          "timestampUtc"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Requests.AddCommentRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "description": "1 to 1000 characters after trimming.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Requests.ModerateContentRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Feed.ModerationAction"
+              }
+            ],
+            "description": "Restore, Hide or Delete."
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Requests.RecordActivityRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Hike name.",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes.",
+            "nullable": true,
+            "type": "string"
+          },
+          "routeId": {
+            "description": "The planned route this hike followed, if any.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "segments": {
+            "description": "Track points per recording segment (a pause ends a segment).",
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Dtos.TrackPointDto"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "trailId": {
+            "description": "The trail this hike followed, if any.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "notes",
+          "routeId",
+          "segments",
+          "trailId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Requests.ReportContentRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "description": "Optional, at most 1000 characters.",
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Feed.ContentReportReason"
+              }
+            ],
+            "description": "Inappropriate, Spam, Harassment or Other."
+          }
+        },
+        "required": [
+          "details",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Requests.ShareHikeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "caption": {
+            "description": "Optional caption, at most 500 characters.",
+            "nullable": true,
+            "type": "string"
+          },
+          "groupIds": {
+            "description": "1 to 10 of the caller's groups.",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "privacy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Activities.TrackPrivacy"
+              }
+            ],
+            "description": "What group members see of the track."
+          }
+        },
+        "required": [
+          "caption",
+          "groupIds",
+          "privacy"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Requests.UpdateActivityRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.ActivityDetailsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "averageSpeedMetersPerSecond": {
+            "format": "double",
+            "type": "number"
+          },
+          "bounds": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Domain.Geo.GeoBounds"
+              }
+            ]
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elapsedDurationSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationLossMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationProfile": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Domain.Geo.ElevationSample"
+            },
+            "type": "array"
+          },
+          "endedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxElevationMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "movingDurationSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.HikePhotoResponse"
+            },
+            "type": "array"
+          },
+          "routeId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "segments": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Dtos.TrackPointDto"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "sharing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.HikeSharingResponse"
+              }
+            ],
+            "description": "Who a hike is shared with and how.",
+            "nullable": true
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Activities.ActivitySource"
+              }
+            ]
+          },
+          "startedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "trailId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "averageSpeedMetersPerSecond",
+          "bounds",
+          "distanceMeters",
+          "elapsedDurationSeconds",
+          "elevationGainMeters",
+          "elevationLossMeters",
+          "elevationProfile",
+          "endedAtUtc",
+          "id",
+          "maxElevationMeters",
+          "movingDurationSeconds",
+          "name",
+          "notes",
+          "photos",
+          "routeId",
+          "segments",
+          "sharing",
+          "source",
+          "startedAtUtc",
+          "trailId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.ActivitySummaryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "averageSpeedMetersPerSecond": {
+            "format": "double",
+            "type": "number"
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "endedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "movingDurationSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Activities.ActivitySource"
+              }
+            ]
+          },
+          "startedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "trailId": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "averageSpeedMetersPerSecond",
+          "distanceMeters",
+          "elevationGainMeters",
+          "endedAtUtc",
+          "id",
+          "movingDurationSeconds",
+          "name",
+          "source",
+          "startedAtUtc",
+          "trailId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.ActivityTotalsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "highestElevationMeters": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "hikes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "longestHikeMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "movingDurationSeconds": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "distanceMeters",
+          "elevationGainMeters",
+          "highestElevationMeters",
+          "hikes",
+          "longestHikeMeters",
+          "movingDurationSeconds"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.CommentResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.FeedUserResponse"
+              }
+            ],
+            "description": "Who wrote it."
+          },
+          "canDelete": {
+            "description": "Whether the caller may delete it (they wrote it, they wrote the hike, or they moderate).",
+            "type": "boolean"
+          },
+          "canReport": {
+            "description": "Whether the caller may report it (anyone but its writer).",
+            "type": "boolean"
+          },
+          "createdAtUtc": {
+            "description": "When it was written.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "hidden": {
+            "description": "Hidden after reports or by a moderator; only its writer and moderators still see it.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Comment id.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "text": {
+            "description": "The comment.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "author",
+          "canDelete",
+          "canReport",
+          "createdAtUtc",
+          "hidden",
+          "id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.ContentModerationItemResponse": {
+        "additionalProperties": false,
+        "description": "A comment or hike photo with open reports, or hidden, in the moderators' queue.",
+        "properties": {
+          "activityId": {
+            "description": "The hike it belongs to.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "authorId": {
+            "description": "Who wrote the comment or posted the photo.",
+            "type": "string"
+          },
+          "authorName": {
+            "description": "Their name as their groups know them.",
+            "type": "string"
+          },
+          "contentId": {
+            "description": "The comment's or photo's id.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "hiddenBy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Feed.HiddenBy"
+              }
+            ],
+            "description": "Null while it's still shown.",
+            "nullable": true
+          },
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Feed.ContentKind"
+              }
+            ],
+            "description": "Comment or HikePhoto."
+          },
+          "openReports": {
+            "description": "Reports not yet resolved by a moderator.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "reports": {
+            "description": "The open reports, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ContentReportResponse"
+            },
+            "type": "array"
+          },
+          "text": {
+            "description": "The comment (null for photos).",
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "The photo (null for comments).",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "activityId",
+          "authorId",
+          "authorName",
+          "contentId",
+          "hiddenBy",
+          "kind",
+          "openReports",
+          "reports",
+          "text",
+          "url"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.ContentReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "details": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Feed.ContentReportReason"
+              }
+            ],
+            "description": "Why someone reported a comment or photo."
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAtUtc",
+          "details",
+          "reason",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.FeedGroupResponse": {
+        "additionalProperties": false,
+        "description": "A group a post is shared with (only groups the caller is in are listed).",
+        "properties": {
+          "groupId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "groupId",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.FeedPostDetailsResponse": {
+        "additionalProperties": false,
+        "description": "A shared hike with its comments (oldest first) and elevation profile (privacy applied; empty for StatsOnly).",
+        "properties": {
+          "activityId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "author": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.FeedUserResponse"
+              }
+            ],
+            "description": "The author of a post or comment, named as in the group membership."
+          },
+          "caption": {
+            "nullable": true,
+            "type": "string"
+          },
+          "commentCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "comments": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.CommentResponse"
+            },
+            "type": "array"
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationProfile": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Domain.Geo.ElevationSample"
+            },
+            "type": "array"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.FeedGroupResponse"
+            },
+            "type": "array"
+          },
+          "isMine": {
+            "type": "boolean"
+          },
+          "likeCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "likedByMe": {
+            "type": "boolean"
+          },
+          "movingDurationSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.HikePhotoResponse"
+            },
+            "type": "array"
+          },
+          "privacy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Activities.TrackPrivacy"
+              }
+            ],
+            "description": "How much of a shared hike's track group members see. The author always sees the full track."
+          },
+          "sharedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "startedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "track": {
+            "items": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "activityId",
+          "author",
+          "caption",
+          "commentCount",
+          "comments",
+          "distanceMeters",
+          "elevationGainMeters",
+          "elevationProfile",
+          "groups",
+          "isMine",
+          "likeCount",
+          "likedByMe",
+          "movingDurationSeconds",
+          "name",
+          "photos",
+          "privacy",
+          "sharedAtUtc",
+          "startedAtUtc",
+          "track"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.FeedPostResponse": {
+        "additionalProperties": false,
+        "description": "A shared hike in the feed.",
+        "properties": {
+          "activityId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "author": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.FeedUserResponse"
+              }
+            ],
+            "description": "The author of a post or comment, named as in the group membership."
+          },
+          "caption": {
+            "nullable": true,
+            "type": "string"
+          },
+          "commentCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.FeedGroupResponse"
+            },
+            "type": "array"
+          },
+          "isMine": {
+            "type": "boolean"
+          },
+          "likeCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "likedByMe": {
+            "type": "boolean"
+          },
+          "movingDurationSeconds": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.HikePhotoResponse"
+            },
+            "type": "array"
+          },
+          "privacy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Activities.TrackPrivacy"
+              }
+            ],
+            "description": "How much of a shared hike's track group members see. The author always sees the full track."
+          },
+          "sharedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "startedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "track": {
+            "description": "[lat, lon] pairs, privacy applied and simplified to at most 300 points; empty for StatsOnly.",
+            "items": {
+              "items": {
+                "format": "double",
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "activityId",
+          "author",
+          "caption",
+          "commentCount",
+          "distanceMeters",
+          "elevationGainMeters",
+          "groups",
+          "isMine",
+          "likeCount",
+          "likedByMe",
+          "movingDurationSeconds",
+          "name",
+          "photos",
+          "privacy",
+          "sharedAtUtc",
+          "startedAtUtc",
+          "track"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.FeedUserResponse": {
+        "additionalProperties": false,
+        "description": "The author of a post or comment, named as in the group membership.",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName",
+          "userId"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.HikePhotoResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "addedAtUtc": {
+            "description": "When it was uploaded.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "canDelete": {
+            "description": "Whether the caller may delete it (the hike's author or a moderator).",
+            "type": "boolean"
+          },
+          "canReport": {
+            "description": "Whether the caller may report it (anyone but the hike's author).",
+            "type": "boolean"
+          },
+          "caption": {
+            "description": "Optional caption.",
+            "nullable": true,
+            "type": "string"
+          },
+          "hidden": {
+            "description": "Hidden after reports or by a moderator; only the hike's author and moderators still see it.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Photo id.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "url": {
+            "description": "Where to load the photo from.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "addedAtUtc",
+          "canDelete",
+          "canReport",
+          "caption",
+          "hidden",
+          "id",
+          "url"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.HikeSharingResponse": {
+        "additionalProperties": false,
+        "description": "Who a hike is shared with and how.",
+        "properties": {
+          "caption": {
+            "nullable": true,
+            "type": "string"
+          },
+          "groupIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "privacy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Domain.Activities.TrackPrivacy"
+              }
+            ],
+            "description": "How much of a shared hike's track group members see. The author always sees the full track."
+          },
+          "sharedAtUtc": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "caption",
+          "groupIds",
+          "privacy",
+          "sharedAtUtc"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.HikingStatisticsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "allTime": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ActivityTotalsResponse"
+              }
+            ]
+          },
+          "lastTwelveMonths": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.MonthlyStatisticsResponse"
+            },
+            "type": "array"
+          },
+          "thisYear": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ActivityTotalsResponse"
+              }
+            ]
+          }
+        },
+        "required": [
+          "allTime",
+          "lastTwelveMonths",
+          "thisYear"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.LikeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "likeCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "likedByMe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "likeCount",
+          "likedByMe"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.MonthlyStatisticsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationGainMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "hikes": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "month": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "year": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "distanceMeters",
+          "elevationGainMeters",
+          "hikes",
+          "month",
+          "year"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Application.Responses.ShareTargetResponse": {
+        "additionalProperties": false,
+        "description": "A group the caller can share a hike with.",
+        "properties": {
+          "groupId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "memberCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "groupId",
+          "memberCount",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TrailHub.Activity.Domain.Activities.ActivitySource": {
+        "enum": [
+          "Recorded",
+          "ImportedGpx"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Activity.Domain.Activities.TrackPrivacy": {
+        "description": "How much of a shared hike's track group members see. The author always sees the full track.",
+        "enum": [
+          "Full",
+          "HideEnds",
+          "StatsOnly"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Activity.Domain.Feed.ContentKind": {
+        "description": "What a report is about.",
+        "enum": [
+          "Comment",
+          "HikePhoto"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Activity.Domain.Feed.ContentReportReason": {
+        "description": "Why someone reported a comment or photo.",
+        "enum": [
+          "Inappropriate",
+          "Spam",
+          "Harassment",
+          "Other"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Activity.Domain.Feed.HiddenBy": {
+        "description": "Why a comment or hike photo is hidden. Hidden content is only shown to its author and moderators.",
+        "enum": [
+          "Reports",
+          "Moderator"
+        ],
+        "type": "string"
+      },
+      "TrailHub.Activity.Domain.Feed.ModerationAction": {
+        "description": "A moderator's decision on reported content. Each one resolves the content's open reports.",
+        "enum": [
+          "Restore",
+          "Hide",
+          "Delete"
+        ],
+        "type": "string"
+      },
+      "TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Activity.Application.Responses.ActivitySummaryResponse>": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ActivitySummaryResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageSize": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Activity.Application.Responses.FeedPostResponse>": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.FeedPostResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageSize": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Domain.Geo.ElevationSample": {
+        "additionalProperties": false,
+        "properties": {
+          "distanceMeters": {
+            "format": "double",
+            "type": "number"
+          },
+          "elevationMeters": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "distanceMeters",
+          "elevationMeters"
+        ],
+        "type": "object"
+      },
+      "TrailHub.BuildingBlocks.Domain.Geo.GeoBounds": {
+        "additionalProperties": false,
+        "properties": {
+          "maxLatitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxLongitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "minLatitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "minLongitude": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "maxLatitude",
+          "maxLongitude",
+          "minLatitude",
+          "minLongitude"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "bearerFormat": "JWT",
+        "description": "Auth0 access token (audience = the TrailHub API identifier).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "TrailHub Activity API",
+    "version": "v1"
+  },
+  "openapi": "3.0.4",
+  "paths": {
+    "/api/activities": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Activity.Application.Responses.ActivitySummaryResponse>"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "The caller's hikes, newest first.",
+        "tags": [
+          "Activities"
+        ]
+      }
+    },
+    "/api/activities/feed": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "groupId",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.BuildingBlocks.Application.PagedResult<TrailHub.Activity.Application.Responses.FeedPostResponse>"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Hikes shared with the caller's groups (or one of them) and their own shared hikes, newest share first.",
+        "tags": [
+          "HikeFeed"
+        ]
+      }
+    },
+    "/api/activities/feed/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.FeedPostDetailsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "A shared hike with its comments (oldest first) and elevation profile.",
+        "tags": [
+          "HikeFeed"
+        ]
+      }
+    },
+    "/api/activities/feed/{id}/comments": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.AddCommentRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.AddCommentRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.AddCommentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.CommentResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Comments on a shared hike (1 to 1000 characters).",
+        "tags": [
+          "HikeFeed"
+        ]
+      }
+    },
+    "/api/activities/feed/{id}/comments/{commentId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "commentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Deletes a comment. Allowed for its author, the hike's author and moderators.",
+        "tags": [
+          "HikeFeed"
+        ]
+      }
+    },
+    "/api/activities/feed/{id}/comments/{commentId}/report": {
+      "post": {
+        "description": "After 3 people report a comment it's hidden until a moderator reviews it.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "commentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Reports a comment as inappropriate, spam or harassment. Reporting again updates your report.",
+        "tags": [
+          "HikeFeed"
+        ]
+      }
+    },
+    "/api/activities/feed/{id}/like": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.LikeResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Removes the caller's like. Idempotent.",
+        "tags": [
+          "HikeFeed"
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.LikeResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Likes a shared hike. Idempotent.",
+        "tags": [
+          "HikeFeed"
+        ]
+      }
+    },
+    "/api/activities/feed/{id}/photos/{photoId}/report": {
+      "post": {
+        "description": "After 3 people report a photo it's hidden until a moderator reviews it.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ReportContentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Reports a hike photo as inappropriate, spam or harassment. Reporting again updates your report.",
+        "tags": [
+          "HikeFeed"
+        ]
+      }
+    },
+    "/api/activities/import": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "encoding": {
+                "File": {
+                  "style": "form"
+                },
+                "Name": {
+                  "style": "form"
+                },
+                "TrailId": {
+                  "style": "form"
+                }
+              },
+              "schema": {
+                "properties": {
+                  "File": {
+                    "description": "A .gpx file whose track points all have timestamps.",
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "Name": {
+                    "description": "Defaults to the name in the GPX file.",
+                    "type": "string"
+                  },
+                  "TrailId": {
+                    "format": "uuid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "File"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ActivitySummaryResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Imports a hike from a GPX file. Every track point needs a `<time>`.",
+        "tags": [
+          "Activities"
+        ]
+      }
+    },
+    "/api/activities/moderation": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ContentModerationItemResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Comments and hike photos with open reports, and hidden ones, most reported first.",
+        "tags": [
+          "ContentModeration"
+        ]
+      }
+    },
+    "/api/activities/moderation/comments/{contentId}": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Restores, hides or deletes a comment. Resolves its open reports.",
+        "tags": [
+          "ContentModeration"
+        ]
+      }
+    },
+    "/api/activities/moderation/photos/{contentId}": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ModerateContentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Restores, hides or deletes a hike photo (and its stored file). Resolves its open reports.",
+        "tags": [
+          "ContentModeration"
+        ]
+      }
+    },
+    "/api/activities/share-targets": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ShareTargetResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "The groups the caller can share a hike with (the groups they belong to).",
+        "tags": [
+          "HikeSharing"
+        ]
+      }
+    },
+    "/api/activities/statistics": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.HikingStatisticsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "All-time and this-year totals plus a 12-month breakdown.",
+        "tags": [
+          "Activities"
+        ]
+      }
+    },
+    "/api/activities/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Deletes a hike; profile totals are updated through an integration event.",
+        "tags": [
+          "Activities"
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ActivityDetailsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "A hike with its track (one list of points per pause/resume segment) and elevation profile.",
+        "tags": [
+          "Activities"
+        ]
+      },
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.UpdateActivityRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.UpdateActivityRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.UpdateActivityRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Renames a hike or edits its notes.",
+        "tags": [
+          "Activities"
+        ]
+      },
+      "put": {
+        "description": "Idempotent: re-sending the same id returns the stored hike instead of creating a duplicate, so an\noffline sync queue can retry safely. An id already used by another user returns 409.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.RecordActivityRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.RecordActivityRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.RecordActivityRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.ActivitySummaryResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Uploads a finished recording. The id is generated on the device.",
+        "tags": [
+          "Activities"
+        ]
+      }
+    },
+    "/api/activities/{id}/gpx": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/gpx+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Downloads the hike as GPX 1.1 with timestamps; each segment becomes a `<trkseg>`.",
+        "tags": [
+          "Activities"
+        ]
+      }
+    },
+    "/api/activities/{id}/photos": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "encoding": {
+                "Caption": {
+                  "style": "form"
+                },
+                "File": {
+                  "style": "form"
+                }
+              },
+              "schema": {
+                "properties": {
+                  "Caption": {
+                    "type": "string"
+                  },
+                  "File": {
+                    "description": "A JPEG, PNG, HEIC or WebP image of at most 10 MB.",
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "File"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.HikePhotoResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Adds a photo to a hike (JPEG, PNG, HEIC or WebP, up to 10 MB; at most 6 per hike).",
+        "tags": [
+          "HikeSharing"
+        ]
+      }
+    },
+    "/api/activities/{id}/photos/{photoId}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Removes a photo from a hike and deletes the stored file. Allowed for the hike's author and moderators.",
+        "tags": [
+          "HikeSharing"
+        ]
+      }
+    },
+    "/api/activities/{id}/sharing": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Stops sharing a hike. Its likes and comments are kept and reappear if it's shared again.",
+        "tags": [
+          "HikeSharing"
+        ]
+      },
+      "put": {
+        "description": "Re-sharing keeps the original `sharedAtUtc`.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ShareHikeRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ShareHikeRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TrailHub.Activity.Application.Requests.ShareHikeRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailHub.Activity.Application.Responses.HikeSharingResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "summary": "Shares a hike with some of the caller's groups, or updates its groups, caption and privacy.",
+        "tags": [
+          "HikeSharing"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Activities"
+    },
+    {
+      "name": "ContentModeration"
+    },
+    {
+      "name": "HikeFeed"
+    },
+    {
+      "name": "HikeSharing"
+    }
+  ]
+}
