@@ -50,7 +50,8 @@ check('routes are private until shared (404)', (await call('ROUTES', 'GET', r, b
 const shared = await eventually(() => call('ROUTES', 'PUT', `${r}/groups/${group.id}`, a), (x) => x.status === 200);
 check('author shares it with the group', shared.status === 200 && shared.body.sharedWith?.[0]?.name === 'Route test');
 
-const seenByB = await call('ROUTES', 'GET', r, b);
+// Anna's membership (group created) and Ben's (joined) are separate events, so Ben's can arrive a moment later.
+const seenByB = await eventually(() => call('ROUTES', 'GET', r, b), (x) => x.status === 200);
 check('members see it, read-only', seenByB.status === 200 && seenByB.body.isOwner === false);
 check('it shows in their list as shared', (await call('ROUTES', 'GET', '/api/routes', b)).body.some((x) => x.id === route.id && !x.isOwner));
 check('outsiders still get 404', (await call('ROUTES', 'GET', r, stranger)).status === 404);
