@@ -18,12 +18,12 @@ internal sealed class ProfileService(IProfileProvisioner provisioner, IUnitOfWor
         var profile = await provisioner.GetOrCreateAsync(user.UserId, request.DisplayName, user.Email, cancellationToken);
         var previousName = profile.DisplayName;
         profile.UpdateDetails(request.DisplayName, request.Bio, request.HomeRegion, request.AvatarUrl).ThrowIfFailure();
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         if (profile.DisplayName != previousName)
         {
             await events.PublishRenamedAsync(profile, cancellationToken);
         }
 
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return profile.ToResponse();
     }
 

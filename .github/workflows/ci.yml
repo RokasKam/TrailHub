@@ -133,6 +133,13 @@ jobs:
         if: env.MAPBOX_ACCESS_TOKEN != ''
         working-directory: backend
         run: node scripts/api-sweep.mjs
+      # Last: the first restarts RabbitMQ, the second uses up the runner's anonymous request allowance.
+      - name: Event outbox (RabbitMQ outage)
+        working-directory: backend
+        run: node scripts/event-outbox-test.mjs
+      - name: Rate limits
+        working-directory: backend
+        run: node scripts/rate-limit-test.mjs
       - name: Service logs on failure
         if: failure()
         working-directory: backend

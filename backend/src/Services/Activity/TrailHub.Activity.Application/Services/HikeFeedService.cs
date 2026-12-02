@@ -83,13 +83,13 @@ internal sealed class HikeFeedService(
         if (await likes.GetAsync(activity.Id, user.UserId, cancellationToken) is null)
         {
             likes.Add(HikeLike.Create(activity.Id, user.UserId, clock.GetUtcNow().UtcDateTime));
-            await unitOfWork.SaveChangesAsync(cancellationToken);
 
             // Only a new like is announced; liking again is a no-op above.
             var names = await NamesAsync(myGroups, [user.UserId], cancellationToken);
             await events.PublishAsync(
                 new HikeLikedIntegrationEvent(activity.Id, activity.UserId, activity.Name, user.UserId, names.For(user.UserId, activity.SharedGroupIds)),
                 cancellationToken);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
         return new LikeResponse(await LikeCountAsync(activity.Id, cancellationToken), true);
@@ -112,13 +112,13 @@ internal sealed class HikeFeedService(
         var (activity, myGroups) = await GetVisibleAsync(id, cancellationToken);
         var comment = HikeComment.Create(activity.Id, user.UserId, request.Text, clock.GetUtcNow().UtcDateTime).GetValueOrThrow();
         comments.Add(comment);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         var names = await NamesAsync(myGroups, [user.UserId], cancellationToken);
         var commenterName = names.For(user.UserId, activity.SharedGroupIds);
         await events.PublishAsync(
             new HikeCommentedIntegrationEvent(activity.Id, activity.UserId, activity.Name, comment.Id, user.UserId, commenterName, Excerpt(comment.Text)),
             cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return comment.ToResponse(commenterName, user.UserId, activity.UserId, moderators.IsModerator(user.UserId));
     }
 

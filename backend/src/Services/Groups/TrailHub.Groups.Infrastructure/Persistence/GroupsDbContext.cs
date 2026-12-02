@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TrailHub.BuildingBlocks.Application;
+using TrailHub.BuildingBlocks.Infrastructure.Messaging;
 using TrailHub.Groups.Domain.Groups;
 using TrailHub.Groups.Infrastructure.Persistence.Configurations;
 
@@ -14,5 +15,6 @@ public sealed class GroupsDbContext(DbContextOptions<GroupsDbContext> options) :
     {
         modelBuilder.HasDefaultSchema("groups");
         modelBuilder.ApplyConfiguration(new HikingGroupConfiguration());
+        modelBuilder.AddTrailHubOutbox();
     }
 }

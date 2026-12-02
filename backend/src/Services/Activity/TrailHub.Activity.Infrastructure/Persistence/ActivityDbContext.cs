@@ -3,6 +3,7 @@ using NetTopologySuite.Geometries;
 using TrailHub.Activity.Domain.Activities;
 using TrailHub.Activity.Domain.Feed;
 using TrailHub.BuildingBlocks.Application;
+using TrailHub.BuildingBlocks.Infrastructure.Messaging;
 using TrailHub.Activity.Infrastructure.Persistence.Configurations;
 
 namespace TrailHub.Activity.Infrastructure.Persistence;
@@ -46,5 +47,6 @@ public sealed class ActivityDbContext(DbContextOptions<ActivityDbContext> option
         modelBuilder.ApplyConfiguration(new HikeCommentConfiguration());
         modelBuilder.ApplyConfiguration(new ContentReportConfiguration());
         modelBuilder.ApplyConfiguration(new KnownGroupConfiguration());
+        modelBuilder.AddTrailHubOutbox();
     }
 }

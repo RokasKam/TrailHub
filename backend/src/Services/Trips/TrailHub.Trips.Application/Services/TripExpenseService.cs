@@ -63,7 +63,6 @@ internal sealed class TripExpenseService(
 
         var expense = TripExpense.Create(trip.Id, user.UserId, ToDetails(request), Context(trip, people.Current), Now()).GetValueOrThrow();
         expenses.Add(expense);
-        await SaveAsync(trip.Id, cancellationToken);
         await events.PublishAsync(
             new TripExpenseAddedIntegrationEvent(
                 trip.Id,
@@ -75,6 +74,7 @@ internal sealed class TripExpenseService(
                 trip.Currency,
                 expense.Shares.Select(s => new TripExpenseShare(s.UserId, s.Amount)).ToList()),
             cancellationToken);
+        await SaveAsync(trip.Id, cancellationToken);
         return expense.ToResponse(people, user.UserId, trip.OwnerId);
     }
 
@@ -121,7 +121,6 @@ internal sealed class TripExpenseService(
                 Now())
             .GetValueOrThrow();
         payments.Add(payment);
-        await SaveAsync(trip.Id, cancellationToken);
         await events.PublishAsync(
             new TripPaymentRecordedIntegrationEvent(
                 trip.Id,
@@ -135,6 +134,7 @@ internal sealed class TripExpenseService(
                 trip.Currency,
                 user.UserId),
             cancellationToken);
+        await SaveAsync(trip.Id, cancellationToken);
         return payment.ToResponse(people, user.UserId, trip.OwnerId);
     }
 

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TrailHub.BuildingBlocks.Application;
+using TrailHub.BuildingBlocks.Infrastructure.Messaging;
 using TrailHub.Trips.Domain.Expenses;
 using TrailHub.Trips.Domain.Gear;
 using TrailHub.Trips.Domain.Trips;
@@ -27,5 +28,6 @@ public sealed class TripsDbContext(DbContextOptions<TripsDbContext> options) : D
         modelBuilder.ApplyConfiguration(new KnownGroupConfiguration());
         modelBuilder.ApplyConfiguration(new TripExpenseConfiguration());
         modelBuilder.ApplyConfiguration(new TripPaymentConfiguration());
+        modelBuilder.AddTrailHubOutbox();
     }
 }

@@ -26,9 +26,8 @@ internal sealed class GearReminderService(
                 continue;
             }
 
-            // Saved before publishing: a reminder that fails to publish is skipped rather than sent twice.
+            // Saved one trip at a time, with its event: a failure later in the loop doesn't undo (or resend) these.
             trip.MarkGearReminderSent(now);
-            await unitOfWork.SaveChangesAsync(cancellationToken);
             await events.PublishAsync(
                 new TripGearUnclaimedIntegrationEvent(
                     trip.Id,
@@ -38,6 +37,7 @@ internal sealed class GearReminderService(
                     trip.StartDate,
                     group.Members.Select(m => m.UserId).ToList()),
                 cancellationToken);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
             sent++;
         }
 

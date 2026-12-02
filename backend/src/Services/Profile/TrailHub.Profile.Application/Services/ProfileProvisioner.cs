@@ -1,4 +1,5 @@
 using TrailHub.BuildingBlocks.Application;
+using TrailHub.BuildingBlocks.Application.Exceptions;
 using TrailHub.Profile.Application.Interfaces.Repository;
 using TrailHub.Profile.Application.Interfaces.Service;
 using TrailHub.Profile.Domain.Profiles;
@@ -15,8 +16,8 @@ internal sealed class ProfileProvisioner(IProfileRepository profiles, IUnitOfWor
             // Profiles created before names were made readable still have their email as their name.
             if (profile.FixEmailDisplayName())
             {
-                await unitOfWork.SaveChangesAsync(cancellationToken);
                 await events.PublishRenamedAsync(profile, cancellationToken);
+                await unitOfWork.SaveChangesAsync(cancellationToken);
             }
 
             return profile;
@@ -24,13 +25,22 @@ internal sealed class ProfileProvisioner(IProfileRepository profiles, IUnitOfWor
 
         profile = UserProfile.Create(userId, displayName, email, clock.GetUtcNow().UtcDateTime);
         profiles.Add(profile);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         // A profile created from a hike event has no name to go on ("Hiker"); that placeholder must not replace
         // the names the person gave their groups.
         if (displayName is not null || email is not null)
         {
             await events.PublishRenamedAsync(profile, cancellationToken);
+        }
+
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (ConflictException)
+        {
+            // On first sign-in the app sends several requests at once, and another one created the profile first.
+            return await profiles.GetByUserIdAsync(userId, cancellationToken) ?? throw new InvalidOperationException("Profile conflict without a profile.");
         }
 
         return profile;

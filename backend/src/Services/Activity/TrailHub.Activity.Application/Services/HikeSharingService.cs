@@ -30,7 +30,6 @@ internal sealed class HikeSharingService(
         var before = activity.IsShared ? activity.SharedGroupIds.ToHashSet() : [];
         activity.Share(request.GroupIds ?? [], myGroups.Select(g => g.Id).ToList(), request.Caption, request.Privacy, clock.GetUtcNow().UtcDateTime)
             .ThrowIfFailure();
-        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         // Announce the first share, and later only the groups that were added (so members aren't told twice).
         var added = activity.SharedGroupIds.Where(g => !before.Contains(g)).ToList();
@@ -40,6 +39,7 @@ internal sealed class HikeSharingService(
             await events.PublishAsync(new HikeSharedIntegrationEvent(activity.Id, activity.UserId, authorName, activity.Name, added), cancellationToken);
         }
 
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return activity.ToSharing()!;
     }
 

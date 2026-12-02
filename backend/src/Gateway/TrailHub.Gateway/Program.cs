@@ -1,5 +1,5 @@
-using System.Threading.RateLimiting;
-using Microsoft.AspNetCore.RateLimiting;
+using TrailHub.BuildingBlocks.Web.Authentication;
+using TrailHub.Gateway;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,15 +9,10 @@ builder.Services
     .AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
 
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddPolicy("per-client", context =>
-        RateLimitPartition.GetFixedWindowLimiter(
-            // Partition by bearer token when present (per user/device), otherwise by IP.
-            context.Request.Headers.Authorization.ToString() is { Length: > 0 } auth ? auth : context.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
-            _ => new FixedWindowRateLimiterOptions { PermitLimit = 300, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
-});
+// The gateway reads the token only to know whom a request counts against; a bad one just counts against its IP address.
+builder.AddTrailHubAuthenticationSchemes();
+builder.AddClientAddress();
+builder.AddRateLimits();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
@@ -44,7 +39,9 @@ if (app.Environment.IsDevelopment() || app.Configuration.GetValue("Swagger:Enabl
     });
 }
 
+app.UseForwardedHeaders(); // first: everything below sees the real client address
 app.UseCors();
+app.UseAuthentication();
 app.UseRateLimiter();
 app.UseWebSockets();
 app.MapHealthChecks("/health/live");

@@ -99,8 +99,8 @@ internal sealed class ActivityService(
     {
         var activity = await GetOwnAsync(id, cancellationToken);
         activities.Remove(activity);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.PublishAsync(new ActivityDeletedIntegrationEvent(activity.Id, activity.UserId), cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         // Likes and comments go with the hike (database cascade); its photo files are removed best effort.
         foreach (var photo in activity.Photos)
@@ -134,8 +134,6 @@ internal sealed class ActivityService(
         var activity = HikeActivity.Create(id, user.UserId, name, trailId, segments, source, notes, clock.GetUtcNow().UtcDateTime).GetValueOrThrow();
         activity.FollowedRoute(routeId);
         activities.Add(activity);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-
         await events.PublishAsync(
             new ActivityCompletedIntegrationEvent(
                 activity.Id,
@@ -146,6 +144,7 @@ internal sealed class ActivityService(
                 activity.MovingDurationSeconds,
                 activity.EndedAtUtc),
             cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return activity.ToSummary();
     }

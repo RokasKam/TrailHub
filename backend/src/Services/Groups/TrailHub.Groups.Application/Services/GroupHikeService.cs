@@ -32,10 +32,10 @@ internal sealed class GroupHikeService(
         var hike = group.ScheduleHike(user.UserId, request.Title, request.TrailId, scheduledAt, meetingPoint, request.Notes, clock.GetUtcNow().UtcDateTime)
             .GetValueOrThrow();
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.PublishAsync(
             new GroupHikeScheduledIntegrationEvent(group.Id, hike.Id, hike.Title, hike.ScheduledAtUtc, group.Members.Select(m => m.UserId).ToList(), group.Name, user.UserId),
             cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return hike.ToResponse();
     }
 

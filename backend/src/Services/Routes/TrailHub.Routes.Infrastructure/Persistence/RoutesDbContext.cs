@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TrailHub.BuildingBlocks.Application;
+using TrailHub.BuildingBlocks.Infrastructure.Messaging;
 using TrailHub.Routes.Domain.Routes;
 using TrailHub.Routes.Infrastructure.Persistence.Configurations;
 
@@ -17,5 +18,6 @@ public sealed class RoutesDbContext(DbContextOptions<RoutesDbContext> options) :
         modelBuilder.HasDefaultSchema("routes");
         modelBuilder.ApplyConfiguration(new PlannedRouteConfiguration());
         modelBuilder.ApplyConfiguration(new KnownGroupConfiguration());
+        modelBuilder.AddTrailHubOutbox();
     }
 }

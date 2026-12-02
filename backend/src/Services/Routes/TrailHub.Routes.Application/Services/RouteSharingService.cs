@@ -67,7 +67,6 @@ internal sealed class RouteSharingService(
         var now = clock.GetUtcNow().UtcDateTime;
         route.MarkPublished(now).ThrowIfFailure();
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.PublishAsync(
             new RoutePublishedIntegrationEvent(
                 route.Id,
@@ -79,6 +78,7 @@ internal sealed class RouteSharingService(
                 route.Points.Select(p => new[] { p.Latitude, p.Longitude, p.Elevation }).ToList(),
                 now),
             cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return route.ToResponse(user.UserId, groups);
     }
 
@@ -88,8 +88,8 @@ internal sealed class RouteSharingService(
         EnsureOwner(route);
 
         route.MarkUnpublished();
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.PublishAsync(new RouteUnpublishedIntegrationEvent(route.Id, route.OwnerId, clock.GetUtcNow().UtcDateTime), cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return route.ToResponse(user.UserId, groups);
     }
 

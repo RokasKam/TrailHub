@@ -168,6 +168,10 @@ services:
     depends_on: [profile-api, trails-api, activity-api, trips-api, groups-api, routes-api, weather-api, notifications-api]
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      # Used to tell users apart for rate limiting; the services check tokens themselves.
+      Auth__Mode: ${AUTH_MODE:-Auth0}
+      Auth0__Domain: ${AUTH0_DOMAIN:-}
+      Auth0__Audience: ${AUTH0_AUDIENCE:-}
       ReverseProxy__Clusters__profile__Destinations__d1__Address: http://profile-api:8080
       ReverseProxy__Clusters__trails__Destinations__d1__Address: http://trails-api:8080
       ReverseProxy__Clusters__activity__Destinations__d1__Address: http://activity-api:8080

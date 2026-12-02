@@ -40,7 +40,7 @@ public static class DependencyInjection
 
         // One rename at a time: two renames (or a rename and a join) saving the same group at once would fail on its row
         // version and wait for a retry.
-        services.AddTrailHubMessaging(configuration, bus => bus.AddConsumer<ProfileRenamedConsumer>().Endpoint(e => e.ConcurrentMessageLimit = 1));
+        services.AddTrailHubMessaging<GroupsDbContext>(configuration, bus => bus.AddConsumer<ProfileRenamedConsumer>().Endpoint(e => e.ConcurrentMessageLimit = 1));
         services.AddHostedService<GroupMembersResync>();
         services.AddHealthChecks().AddDbContextCheck<GroupsDbContext>("groups-db", tags: ["ready"]);
         return services;

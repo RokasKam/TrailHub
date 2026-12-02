@@ -23,6 +23,19 @@ public static class AuthenticationExtensions
     /// </summary>
     public static WebApplicationBuilder AddTrailHubAuthentication(this WebApplicationBuilder builder)
     {
+        builder.AddTrailHubAuthenticationSchemes();
+        builder.Services.AddAuthorizationBuilder()
+            .SetFallbackPolicy(new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+        return builder;
+    }
+
+    /// <summary>
+    /// Only the part that finds out who is calling, without requiring anyone to be signed in. For the gateway, which
+    /// also serves anonymous requests and leaves authorization to the services.
+    /// </summary>
+    public static WebApplicationBuilder AddTrailHubAuthenticationSchemes(this WebApplicationBuilder builder)
+    {
         var useDevelopmentAuth = string.Equals(builder.Configuration["Auth:Mode"], "Development", StringComparison.OrdinalIgnoreCase);
         if (useDevelopmentAuth && !builder.Environment.IsDevelopment())
         {
@@ -74,9 +87,6 @@ public static class AuthenticationExtensions
                     };
                 });
         }
-
-        builder.Services.AddAuthorizationBuilder()
-            .SetFallbackPolicy(new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
         return builder;
     }

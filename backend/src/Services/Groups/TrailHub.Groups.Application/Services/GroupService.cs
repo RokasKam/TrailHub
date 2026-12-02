@@ -49,8 +49,8 @@ internal sealed class GroupService(
             .GetValueOrThrow();
 
         groups.Add(group);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.PublishMembersAsync(group, now, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return group.ToResponse(user.UserId, now);
     }
 
@@ -62,23 +62,21 @@ internal sealed class GroupService(
         var now = clock.GetUtcNow().UtcDateTime;
         group.Join(user.UserId, MemberName(request.DisplayName), request.InviteCode.Trim(), now).ThrowIfFailure();
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.PublishMembersAsync(group, now, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
         return group.ToResponse(user.UserId, now);
     }
 
     public async Task LeaveAsync(Guid groupId, CancellationToken cancellationToken)
     {
-        var group = await UpdateAsync(groupId, g => g.Leave(user.UserId), cancellationToken);
-        await events.PublishMembersAsync(group, clock.GetUtcNow().UtcDateTime, cancellationToken);
+        await UpdateAsync(groupId, g => g.Leave(user.UserId), cancellationToken, announceMembers: true);
         await locations.RemoveAsync(groupId, user.UserId, cancellationToken);
         await notifier.LocationRemovedAsync(groupId, user.UserId, cancellationToken);
     }
 
     public async Task RemoveMemberAsync(Guid groupId, string userId, CancellationToken cancellationToken)
     {
-        var group = await UpdateAsync(groupId, g => g.RemoveMember(user.UserId, userId), cancellationToken);
-        await events.PublishMembersAsync(group, clock.GetUtcNow().UtcDateTime, cancellationToken);
+        await UpdateAsync(groupId, g => g.RemoveMember(user.UserId, userId), cancellationToken, announceMembers: true);
         await locations.RemoveAsync(groupId, userId, cancellationToken);
         await notifier.LocationRemovedAsync(groupId, userId, cancellationToken);
     }
@@ -109,8 +107,8 @@ internal sealed class GroupService(
         }
 
         groups.Remove(group);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.PublishMembersAsync(group, clock.GetUtcNow().UtcDateTime, cancellationToken, deleted: true);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
     public async Task RenameMemberAsync(string userId, string displayName, CancellationToken cancellationToken)
@@ -129,12 +127,13 @@ internal sealed class GroupService(
             return;
         }
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
         var now = clock.GetUtcNow().UtcDateTime;
         foreach (var group in changed)
         {
             await events.PublishMembersAsync(group, now, cancellationToken);
         }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
     public async Task RepublishMembersAsync(CancellationToken cancellationToken)
@@ -142,15 +141,9 @@ internal sealed class GroupService(
         var all = await groups.GetAllForUpdateAsync(cancellationToken);
 
         // One-off cleanup: members who joined with their email as their name get a readable one before it's republished.
-        var anyFixed = false;
         foreach (var group in all)
         {
-            anyFixed |= group.FixEmailMemberNames();
-        }
-
-        if (anyFixed)
-        {
-            await unitOfWork.SaveChangesAsync(cancellationToken);
+            group.FixEmailMemberNames();
         }
 
         var now = clock.GetUtcNow().UtcDateTime;
@@ -158,16 +151,23 @@ internal sealed class GroupService(
         {
             await events.PublishMembersAsync(group, now, cancellationToken);
         }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
     /// <summary>The name the caller joins with: the one the app sends (their profile name), never an email.</summary>
     private string MemberName(string? requested) => DisplayNames.Friendly(requested ?? user.Name, user.Email);
 
     /// <summary>Shared shape for member/owner actions on an existing group: load, apply, save.</summary>
-    private async Task<HikingGroup> UpdateAsync(Guid groupId, Func<HikingGroup, Result> action, CancellationToken cancellationToken)
+    private async Task<HikingGroup> UpdateAsync(Guid groupId, Func<HikingGroup, Result> action, CancellationToken cancellationToken, bool announceMembers = false)
     {
         var group = await groups.GetByIdAsync(groupId, cancellationToken) ?? throw GroupErrors.NotFound.ToException();
         action(group).ThrowIfFailure();
+        if (announceMembers)
+        {
+            await events.PublishMembersAsync(group, clock.GetUtcNow().UtcDateTime, cancellationToken);
+        }
+
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return group;
     }

@@ -22,7 +22,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ProfileDbContext>());
         services.AddScoped<IProfileRepository, ProfileRepository>();
 
-        services.AddTrailHubMessaging(configuration, bus =>
+        services.AddTrailHubMessaging<ProfileDbContext>(configuration, bus =>
         {
             bus.AddConsumer<ActivityCompletedConsumer>();
             bus.AddConsumer<ActivityDeletedConsumer>();
