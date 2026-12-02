@@ -32,7 +32,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
     "@react-native-community/netinfo": "12.0.1",
-    "@rnmapbox/maps": "^10.3.11",
+    "@rnmapbox/maps": "^10.3.19",
     "@tanstack/query-async-storage-persister": "^5.104.5",
     "@tanstack/react-query": "^5.104.5",
     "@tanstack/react-query-persist-client": "^5.104.5",
