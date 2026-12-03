@@ -30,7 +30,7 @@ jobs:
           - { name: weather-api, project: src/Services/Weather/TrailHub.Weather.Api, dll: TrailHub.Weather.Api.dll }
           - { name: notifications-api, project: src/Services/Notifications/TrailHub.Notifications.Api, dll: TrailHub.Notifications.Api.dll }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
       - uses: docker/setup-buildx-action@v3
