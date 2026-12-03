@@ -42,7 +42,7 @@ jobs:
       - name: Image name (lowercase owner)
         id: image
         run: echo "ref=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/trailhub-${{ matrix.name }}" >> "$GITHUB_OUTPUT"
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: backend
           build-args: |
